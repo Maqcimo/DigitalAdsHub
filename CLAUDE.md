@@ -8,7 +8,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - All user-facing content is in **French**, professional media-buying tone.
 - Technical platform terms stay in English (Performance Max, Demand Gen, in-market, lookalike…).
-- The character **Ø** is a brand marker — "Øverview", "Øconnection". Never substitute with "O".
+- The character **Ø** is a brand marker — "Øverview", "Øconnection", **"Recø.ai"**. Never substitute with "O".
+- **Recø.ai** (nav entry with a "NOUVEAU" pill): an AI brief-to-media-recommendation feature. The AI explains the plan (networks, split, formats, calendar); a deterministic engine computes every number from the benchmarks. See `assets/js/reco-engine.js` and `api/` once Phase 2 lands.
 
 ## Architecture
 
@@ -17,7 +18,8 @@ Zero-build, vanilla JS/CSS/HTML — no npm, no bundler, no framework.
 ```
 index.html              ← Single HTML shell; all page containers pre-declared
 assets/
-  js/app.js             ← All logic + all inline data (~1,360 lines)
+  js/app.js             ← All logic + all inline data
+  js/modal.js           ← Reusable detail-modal component (Programmatique / Google Ads)
   css/style.css         ← All styles
   data/overviews.json   ← Øverview PDF metadata (lazy-loaded)
   pdf/                  ← PDF files served as static files, loaded on demand
@@ -41,13 +43,25 @@ All content is inline JS constants — no API, no CMS:
 
 ### Navigation & routing
 
-Nav order (left to right): **Accueil → Social Ads → Programmatique → Google Ads → Benchmarks → Øverview**
+Nav order (left to right): **Accueil → Social Ads → Programmatique → Google Ads → Benchmarks → Øverview → Recø.ai**
 
 - Hash-based routing: `applyRoute(hash)` on load, `nav(page)` for in-app navigation.
 - Pages rendered once and cached: `_rendered` Set (global pages) + `_platCache` Set (platform pages).
 - `GLOBAL_PAGES` array lists all non-platform page IDs.
 - `renderGlobal(page)` dispatches global pages; `renderPlatformAll(p)` renders a platform.
 - Platform pages have 4 tabs (Formats / Restrictions / KPI / Pixel): `openPlatform(p, tab)` + `switchTab(tab)`.
+- Home (`renderHome()`) is not in `GLOBAL_PAGES` — it's rendered directly at boot and re-rendered once `overviews.json` resolves (for the stats row and Øverview bento tile).
+
+### Detail modal (`modal.js`)
+
+Programmatique and Google Ads cards open a shared, reusable modal instead of inline content:
+
+- `openDetailModal(items, idx, baseHash)` renders the modal from a normalized item shape: `{hash, num, groupName, tag, title, defLabel, defText, placementsLabel, placementsList, ciblageList, interet, exemples}`. `interet`/`exemples` sections only render when present (Google Ads items pass `null`).
+- Build the normalized list with `_progModalItems()` / `_gadsModalItems()` in `app.js`; `slugify(name)` generates each item's hash (`prog-bvod`, `gads-campagne-sea`).
+- `openCardModal(base, idx)` is the click entry point (card or search result); it ensures the underlying page is rendered/shown first via `showProgGadsPage(base)`.
+- Deep links (`#prog-bvod`) are handled in `applyRoute()` before the `GLOBAL_PAGES` check, via `openModalByHash(hash, base)`.
+- Focus handling: `_modalLastFocused` is only captured on the *first* open, not on internal prev/next navigation (`openDetailModal(..., preserveFocus=true)`) — otherwise Esc returns focus to whatever was focused inside the modal instead of the triggering card.
+- To add a field to the modal (e.g. a new section), extend the normalized item shape in both `_progModalItems()`/`_gadsModalItems()` and the template in `modal.js`.
 
 ### Search
 
@@ -75,30 +89,39 @@ python3 -m http.server 8080
 - **Never** embed PDFs, images, fonts, or large data blobs as base64 in `index.html`.
 - Before committing any change to `index.html`, check its size: `wc -c index.html`. Flag it if > 250 KB.
 
-## Design system
+## Design system — "Signal"
 
-**Font:** Space Grotesk (Google Fonts) — `var(--f-body)` / `var(--f-display)` (also Poppins for some nav elements).
+**Fonts:** Space Grotesk 500/600/700 (`var(--f-display)`) for headings, big numbers, and the logo; Inter 400/500/600/700 (`var(--f-body)`) for everything else. Headings use negative letter-spacing (`-.02em` to `-.035em`, set globally on `h1,h2,h3`).
 
-**Key CSS variables:**
+**Key CSS variables** (full set in `assets/css/style.css` `:root`):
 ```
---bg:#f7f6f3   --surface:#fff   --border:#e5e1db   --text:#111
---muted:#706b65  --accent:#e8380d  --accent-light:#fff2ef
---ok:#1a7f4b   --warn:#8f5400   --err:#c0392b
---r:12px  --r-sm:8px  --r-xs:6px
+--bg:#F6F5F2        --surface:#fff      --ink:#111111       --ink-2:#1B1B1B
+--line:#E4E0D9      --line-soft:#EEEAE4 --chip:#F1EEE9      --seg:#EAE6E0
+--text-2:#3B3732    --muted:#615C55     --on-dark:#C4BEB6   --on-dark-muted:#A8A29A
+--accent:#CF3209    --accent-text:#B42A06 (accent on light) --accent-on-dark:#FF6A3D --accent-tint:#FBE9E3
+--ok / --warn / --err (+ -bg variants, unchanged from the previous system)
+--radius-s:10px (buttons/inputs) --radius-m:14px --radius-l:20px (cards) --radius-xl:24px (large panels) --radius-pill:999px
 ```
+Platform brand colors (`--fb`, `--ig`, `--yt`, `--tt`, `--li`, `--sc`, `--rd`, `--pt` + `-bg` variants) are untouched by the Signal system — they're per-platform accents, not part of the core palette.
+
+**Card hover:** border becomes `var(--ink)` + `translateY(-2px)`. No box-shadow on cards — shadow (`--sh` / `--sh-lg`) is reserved for floating UI (dropdowns, the detail modal). Focus-visible: `3px solid var(--accent)` globally (`2px` offset), `#fff` on dark surfaces (`#topbar`).
 
 **Reusable components** (always prefer these over new classes):
 
 | Pattern | Classes |
 |---|---|
-| Section title with rule | `.sec-title` |
-| Cards (content) | `.fmt-card`, `.g-card`, `.m-card`, `.kpi-card`, `.p-card` |
+| Eyebrow label (dot + uppercase caption above an H1) | `.eyebrow` + `.eyebrow-dot` (use `.eyebrow-on-dark` / `#topbar .eyebrow` on dark backgrounds) |
+| Page header | `.page-head` (`.eyebrow` + `h1` + intro `p`) — every page uses this |
+| Pills / chips | `.pill` (neutral), `.p-link`, segmented control: `.seg` / `.seg button` / `.seg button.active` |
+| Cards (content) | `.fmt-card`, `.m-card`, `.kpi-card`, `.p-card`, `.lever-card` (Programmatique/Google Ads), `.bento-tile` (home) |
 | Tags / badges | `.tag .tag-ok/.tag-warn/.tag-err/.tag-n` |
-| Pills / chips | `.chip`, `.p-link`, `.hbc-pill` |
-| Notice banners | `.notice .notice-info/.notice-warn/.notice-ok` |
+| Notice banners | `.notice .notice-info/.notice-warn/.notice-ok` (icon span uses `ICON_INFO`/`ICON_WARN`/`ICON_OK`, see below) |
 | Recommendation block | `.reco` |
-| Sub-tabs | `.sub-nav` + `.sub-tab` |
-| Grids | `.formats-grid`, `.kpi-cards`, `.metrics-grid`, `.sticker-grid`, `.global-grid` |
+| Sub-tabs (platform page tabs) | `.sub-nav` + `.sub-tab` — visually a segmented control, same look as `.seg` |
+| Detail modal (Programmatique/Google Ads) | see `modal.js` section above |
+| Grids | `.formats-grid`, `.kpi-cards`, `.metrics-grid`, `.sticker-grid`, `.lever-grid`, `.bento` |
+
+**No emoji in the UI.** Use the `ICON_INFO` / `ICON_WARN` / `ICON_OK` / `ICON_CROSS` / `ICON_DOC` / `ICON_MUSIC` inline-SVG constants at the top of `app.js` for status/notice icons, or a numbered badge (see `.sticker-icon`, `.m-icon`, `.lever-card-num`) where an item just needs an ordinal. `statusCell(status)` in `app.js` is the single place that renders the ❌/⚠️/✅ restriction-table icons from the `status` data field — add new status codes there, not inline in a render function.
 
 **Golden rule: reuse existing classes.** Any new section must be visually indistinguishable from existing ones. Do not create new CSS classes for one-off styles.
 
@@ -113,10 +136,11 @@ python3 -m http.server 8080
 
 Every new or modified section must:
 
-1. Work responsively at 375 px, 768 px, and 1024 px.
+1. Work responsively at 375 px, 768 px, and 1440 px, with no horizontal scroll.
 2. Be indexed by search (`buildSearchIdx()`).
-3. Meet accessibility: semantic heading hierarchy, `alt` text, `aria-label` on icon-only buttons, keyboard operability with visible focus, WCAG AA contrast.
+3. Meet accessibility: semantic heading hierarchy, `alt` text, `aria-label` on icon-only buttons, keyboard operability with visible focus, WCAG AA contrast, no element focusable while visually hidden (e.g. a collapsed/zero-width input needs `tabindex="-1"` until shown).
 4. Not push `index.html` over 250 KB.
+5. Use no emoji in rendered UI — see the icon helpers above.
 
 ## Working conventions
 
