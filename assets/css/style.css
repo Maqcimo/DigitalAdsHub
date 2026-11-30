@@ -188,17 +188,17 @@ h4,h5,h6{font-family:var(--f-display);font-weight:600;letter-spacing:-.02em}
 .p-link:hover{background:var(--accent-tint);color:var(--accent);border-color:var(--accent)}
 
 /* ─── PLATFORM PAGE ─── */
-.plat-header{border-radius:var(--radius-l);padding:24px 28px;margin-bottom:20px;display:flex;align-items:center;gap:16px}
-.plat-header-icon{width:52px;height:52px;background:rgba(255,255,255,.15);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.plat-header-name{font-family:var(--f-display);font-weight:700;font-size:1.7rem;color:#fff}
-.plat-header-sub{font-size:13px;color:rgba(255,255,255,.7);margin-top:3px}
+.plat-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.plat-h1{display:flex;align-items:center;gap:12px}
+.plat-icon-sm{width:32px;height:32px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.plat-icon-sm svg{width:28px;height:28px}
 
 /* Sub tabs */
-.sub-nav{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-s);padding:5px;margin-bottom:24px;flex-wrap:wrap;overflow-x:auto;scrollbar-width:none}
+.sub-nav{display:flex;gap:3px;background:var(--seg);border-radius:var(--radius-s);padding:4px;margin-bottom:24px;flex-wrap:wrap;overflow-x:auto;scrollbar-width:none}
 .sub-nav::-webkit-scrollbar{display:none}
-.sub-tab{padding:8px 16px;border-radius:5px;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:background .15s,color .15s;border:none;font-family:var(--f-body);background:none;white-space:nowrap;flex-shrink:0}
-.sub-tab.active{background:var(--ink);color:#fff}
-.sub-tab:not(.active):hover{background:var(--bg);color:var(--ink)}
+.sub-tab{padding:8px 16px;border-radius:calc(var(--radius-s) - 3px);font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;transition:background .15s,color .15s;border:none;font-family:var(--f-body);background:none;white-space:nowrap;flex-shrink:0}
+.sub-tab.active{background:var(--surface);color:var(--ink)}
+.sub-tab:not(.active):hover{color:var(--ink)}
 .sub-page{display:none}
 .sub-page.active{display:block}
 
@@ -235,7 +235,7 @@ h4,h5,h6{font-family:var(--f-display);font-weight:600;letter-spacing:-.02em}
 /* Sticker section */
 .sticker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:16px 0}
 .sticker-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-s);padding:14px}
-.sticker-icon{font-size:22px;margin-bottom:8px}
+.sticker-icon{font-family:var(--f-display);font-weight:600;font-size:13px;color:var(--accent-text);margin-bottom:8px}
 .sticker-name{font-weight:600;font-size:13.5px;margin-bottom:4px}
 .sticker-desc{font-size:12.5px;color:var(--muted);line-height:1.5}
 .sticker-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:600;margin-top:6px}
@@ -285,7 +285,7 @@ h4,h5,h6{font-family:var(--f-display);font-weight:600;letter-spacing:-.02em}
 /* ─── METRICS ─── */
 .metrics-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
 .m-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-l);padding:18px}
-.m-icon{font-size:18px;margin-bottom:8px}
+.m-icon{font-family:var(--f-display);font-weight:600;font-size:13px;color:var(--accent-text);margin-bottom:8px}
 .m-name{font-family:var(--f-display);font-weight:700;font-size:.9rem;margin-bottom:6px}
 .m-def{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:8px}
 .m-formula{font-size:12px;padding:7px 12px;border-radius:5px;background:var(--bg);border:1px solid var(--line);font-family:monospace}
@@ -320,11 +320,7 @@ h4,h5,h6{font-family:var(--f-display);font-weight:600;letter-spacing:-.02em}
 .legal-pts li strong{color:var(--ink)}
 .legal-warn{margin-top:12px;padding:11px 15px;border-radius:var(--radius-s);background:var(--warn-bg);border-left:3px solid var(--warn);font-size:13px;line-height:1.6}
 
-/* ─── OVERVIEW (Marine) ─── */
-.overview-hero{background:#000;border-radius:var(--radius-l);padding:36px 40px;margin-bottom:28px;color:#fff;position:relative;overflow:hidden}
-.overview-hero::after{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(232,56,13,.3) 0%,transparent 70%)}
-.overview-hero h2{font-family:var(--f-display);font-weight:800;font-size:1.8rem;margin-bottom:8px;position:relative;z-index:1}
-.overview-hero p{color:rgba(255,255,255,.7);font-size:14px;max-width:500px;position:relative;z-index:1}
+/* ─── OVERVIEW ─── */
 .upload-zone{border:2px dashed var(--line);border-radius:var(--radius-l);padding:40px;text-align:center;background:var(--surface);cursor:pointer;transition:border-color .2s,background .2s;margin-bottom:24px}
 .upload-zone:hover,.upload-zone.drag{border-color:var(--accent);background:var(--accent-tint)}
 .upload-icon{font-size:36px;margin-bottom:12px}
@@ -349,8 +345,8 @@ h4,h5,h6{font-family:var(--f-display);font-weight:600;letter-spacing:-.02em}
 .ov-empty-icon{font-size:40px;margin-bottom:12px}
 .pdf-viewer{width:100%;height:calc(100vh - 120px);border:none;display:block}
 /* ─── OVERVIEW LAYOUT ─── */
-.ov-layout{display:grid;grid-template-columns:35% 65%;gap:20px;align-items:start}
-.ov-panel-preview{position:sticky;top:20px;border:1px solid var(--line);border-radius:var(--radius-l);background:var(--surface);overflow:hidden}
+.ov-layout{display:grid;grid-template-columns:minmax(260px,35%) 1fr;gap:20px;align-items:start;min-width:0}
+.ov-panel-preview{position:sticky;top:20px;border:1px solid var(--line);border-radius:var(--radius-l);background:var(--surface);overflow:hidden;min-width:0}
 .ov-empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 30px;text-align:center;color:var(--muted);min-height:340px}
 .ov-empty-icon{font-size:36px;margin-bottom:14px;opacity:.5}
 .ov-empty-title{font-weight:600;font-size:15px;margin-bottom:6px;color:var(--ink)}
@@ -449,8 +445,6 @@ body.modal-open{overflow:hidden}
 @media(max-width:900px){
   .formats-grid{grid-template-columns:1fr}
   #app{padding:18px 14px 48px}
-  .plat-header{padding:18px 20px}
-  .plat-header-name{font-size:1.35rem}
   /* Benchmark table mobile scroll */
   .bm-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
   .bm-table{min-width:600px}
@@ -472,15 +466,12 @@ body.modal-open{overflow:hidden}
 }
 @media(max-width:540px){
   #app{padding:12px 10px 60px}
-  .plat-header{padding:14px 16px}
-  .plat-header-name{font-size:1.15rem}
   .sub-nav{gap:2px;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch}
   .sub-tab{padding:6px 10px;font-size:11.5px;white-space:nowrap}
   .kpi-cards{grid-template-columns:1fr 1fr}
   .fmt-card{flex-direction:column}
   .fmt-visual{display:none}
   .bm-table th,.bm-table td{padding:8px 10px;font-size:12px}
-  .overview-hero{padding:18px 16px}
   .bm-table-wrap{margin:0 -10px;border-radius:0}
 }
 @media(max-width:900px){
@@ -498,8 +489,6 @@ body.modal-open{overflow:hidden}
   .kpi-cards{grid-template-columns:repeat(2,1fr)}
   .sub-nav{gap:3px}
   .sub-tab{padding:7px 12px;font-size:12.5px}
-  .overview-hero{padding:24px 20px}
-  .overview-hero h2{font-size:1.4rem}
 }
 @media(max-width:400px){
   .platform-grid{grid-template-columns:1fr}
@@ -572,7 +561,6 @@ footer{flex-shrink:0}
   .kpi-cards{grid-template-columns:1fr 1fr}
   .bm-table-wrap{overflow-x:auto}
   .bm-table{min-width:560px}
-  .overview-hero{padding:20px 16px}
   footer{flex-direction:column;align-items:flex-start;gap:8px;padding:16px 14px 28px}
   .footer-links{flex-wrap:wrap;gap:10px}
   /* Topbar height réduit sur mobile */
@@ -601,28 +589,6 @@ footer{flex-shrink:0}
    ═══════════════════════════════════════════════ */
 
 /* ── Tap targets: min 44×44px on touch screens ── */
-@media (max-width:900px) {
-  /* Sub-nav tabs */
-  .sub-tab { min-height:44px; display:inline-flex; align-items:center; }
-  /* Dropdown items */
-  /* Overview action buttons */
-  .ov-btn { min-height:44px; display:inline-flex; align-items:center; justify-content:center; }
-  /* Close / open-tab buttons in PDF preview */
-  .ov-preview-close, .ov-open-tab { min-height:44px; display:inline-flex; align-items:center; justify-content:center; }
-  /* Hamburger: full 44×44 hit area */
-  #hamburger { min-width:44px; min-height:44px; justify-content:center; align-items:center; }
-  /* Overview card: full row is tappable, make it tall enough */
-  .ov-card { min-height:60px; }
-  /* Search button */
-  .nav-search-btn { width:44px; height:44px; }
-}
-
-/* ── PDF viewer: reasonable height + new-tab button on mobile ── */
-@media (max-width:900px) {
-  .pdf-viewer { height:65vh; max-height:600px; min-height:300px; }
-  .ov-open-tab { display:inline-flex; }
-}
-
 /* ── Open-in-tab button (hidden on desktop, shown on mobile) ── */
 .ov-open-tab {
   display:none;
@@ -640,6 +606,27 @@ footer{flex-shrink:0}
   white-space:nowrap;
 }
 .ov-open-tab:hover { background:var(--accent-tint); color:var(--accent); border-color:var(--accent); }
+
+@media (max-width:900px) {
+  /* Sub-nav tabs */
+  .sub-tab { min-height:44px; display:inline-flex; align-items:center; }
+  /* Overview action buttons */
+  .ov-btn { min-height:44px; display:inline-flex; align-items:center; justify-content:center; }
+  /* Close / open-tab buttons in PDF preview */
+  .ov-preview-close, .ov-open-tab { min-height:44px; display:inline-flex; align-items:center; justify-content:center; }
+  /* Hamburger: full 44×44 hit area */
+  #hamburger { min-width:44px; min-height:44px; justify-content:center; align-items:center; }
+  /* Overview card: full row is tappable, make it tall enough */
+  .ov-card { min-height:60px; }
+  /* Search button */
+  .nav-search-btn { width:44px; height:44px; }
+}
+
+/* ── PDF viewer: reasonable height + new-tab button on mobile ── */
+@media (max-width:900px) {
+  .pdf-viewer { height:65vh; max-height:600px; min-height:300px; }
+  .ov-open-tab { display:inline-flex; }
+}
 
 /* ── Horizontal overflow: ensure nothing bleeds past viewport ── */
 html, body { max-width:100%; overflow-x:hidden; }

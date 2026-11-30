@@ -60,6 +60,11 @@
 
 <!-- ═══ SOCIAL ADS ═══ -->
 <div class="page" id="page-social">
+  <div class="page-head">
+    <div class="eyebrow"><span class="eyebrow-dot"></span>11 plateformes</div>
+    <h1>Social Ads</h1>
+    <p>Formats &amp; specs, restrictions de diffusion, KPIs de référence et configuration du tracking. Cliquez sur une plateforme pour ouvrir sa fiche complète.</p>
+  </div>
   <div class="platform-grid">
     <div class="p-card" onclick="openPlatform('facebook','formats')" role="button" tabindex="0" aria-label="Facebook — Formats, restrictions, KPIs et Pixel" style="background:linear-gradient(145deg,rgba(24,119,242,.07) 0%,#fff 60%)">
       <div class="p-card-head">
@@ -190,15 +195,16 @@
 
 <!-- ═══ PLATFORM PAGE ═══ -->
 <div class="page" id="page-platform">
-  <div class="plat-header" id="platHeader">
-    <div class="plat-header-icon" id="platIcon"></div>
-    <div><div class="plat-header-name" id="platName"></div><div class="plat-header-sub" id="platSub"></div></div>
+  <div class="page-head">
+    <div class="eyebrow"><span class="plat-dot" id="platDot"></span>Social Ads</div>
+    <h1 class="plat-h1"><span class="plat-icon-sm" id="platIcon"></span><span id="platName"></span></h1>
+    <p id="platSub"></p>
   </div>
-  <div class="sub-nav" id="subNav">
-    <button class="sub-tab active" onclick="switchTab('formats')">Formats & Specs</button>
-    <button class="sub-tab" onclick="switchTab('restrictions')">Restrictions</button>
-    <button class="sub-tab" id="kpi-tab" onclick="switchTab('kpi')">KPIs</button>
-    <button class="sub-tab" id="pixel-tab" onclick="switchTab('pixel')">Pixel & Tracking</button>
+  <div class="sub-nav" id="subNav" role="tablist" aria-label="Sections de la plateforme">
+    <button class="sub-tab active" type="button" role="tab" onclick="switchTab('formats')">Formats &amp; Specs</button>
+    <button class="sub-tab" type="button" role="tab" onclick="switchTab('restrictions')">Restrictions</button>
+    <button class="sub-tab" type="button" role="tab" id="kpi-tab" onclick="switchTab('kpi')">KPIs</button>
+    <button class="sub-tab" type="button" role="tab" id="pixel-tab" onclick="switchTab('pixel')">Pixel &amp; Tracking</button>
   </div>
   <div class="sub-page active" id="sp-formats"></div>
   <div class="sub-page" id="sp-restrictions"></div>
