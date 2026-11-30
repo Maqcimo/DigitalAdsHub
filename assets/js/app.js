@@ -309,6 +309,13 @@ function applyRoute(hash){
     return;
   }
   const h=hash.replace('#','');
+  // Deep link into a Programmatique/Google Ads detail modal: #prog-bvod, #gads-campagne-sea
+  if(h.startsWith('prog-')||h.startsWith('gads-')){
+    const base=h.startsWith('prog-')?'prog':'gads';
+    showProgGadsPage(base);
+    openModalByHash(h,base);
+    return;
+  }
   if(GLOBAL_PAGES.includes(h)){
     renderGlobal(h);
     _showPage(h);
@@ -717,40 +724,83 @@ const PROG_LEVIERS = [
   }
 ];
 
-function renderProg(){
-  let h=`<div class="prog-grid">`;
-  PROG_LEVIERS.forEach(lev=>{
-    h+=`<div class="prog-card">
-      <div class="prog-card-head">
-        <div class="prog-card-emoji">${lev.emoji}</div>
-        <div>
-          <div class="prog-card-name">${lev.name}</div>
-        </div>
-        <span class="prog-card-tag" style="color:${lev.tagColor};background:${lev.tagBg}">${lev.tag}</span>
-      </div>
-      <div class="prog-card-body">
-        <div class="prog-section">
-          <div class="prog-section-label">Définition</div>
-          <div class="prog-section-text">${lev.def}</div>
-        </div>
-        <div class="prog-section">
-          <div class="prog-section-label">Exemples de placements</div>
-          <div class="prog-tags">${lev.placements.map(p=>`<span class="prog-tag">${p}</span>`).join('')}</div>
-        </div>
-        <div class="prog-section">
-          <div class="prog-section-label">Ciblage</div>
-          <div class="prog-tags">${lev.ciblage.map(c=>`<span class="prog-tag">${c}</span>`).join('')}</div>
-        </div>
-        <div class="prog-section">
-          <div class="prog-section-label">Intérêt en campagne</div>
-          <div class="prog-section-text">${lev.interet}</div>
-        </div>
+function slugify(s){return _norm(s).replace(/\s+/g,'-');}
 
-      </div>
-    </div>`;
-  });
-  h+=`</div>`;
-  h+=`<div class="prog-notice">🛠️ Les spécificités techniques des formats sont à demander aux trading desk en amont de la campagne.</div>`;
+function firstSentence(text,maxLen){
+  maxLen=maxLen||150;
+  const m=String(text||'').match(/^[^.!?]*[.!?]/);
+  let s=m?m[0]:String(text||'');
+  if(s.length>maxLen)s=s.slice(0,maxLen-1).trim()+'…';
+  return s;
+}
+
+function _progModalItems(){
+  return PROG_LEVIERS.map((lev,i)=>({
+    hash:'prog-'+slugify(lev.name),num:i+1,groupName:'Programmatique',tag:lev.tag,title:lev.name,
+    defLabel:'Définition',defText:lev.def,placementsLabel:'Placements',placementsList:lev.placements,
+    ciblageList:lev.ciblage,interet:lev.interet,exemples:lev.exemples
+  }));
+}
+function _gadsModalItems(){
+  return GADS_CAMPAGNES.map((camp,i)=>({
+    hash:'gads-'+slugify(camp.name),num:i+1,groupName:'Google Ads',tag:camp.tag,title:camp.name,
+    defLabel:'Objectif',defText:camp.objectif,placementsLabel:'Formats & placements',placementsList:camp.formats,
+    ciblageList:camp.ciblage,interet:null,exemples:null
+  }));
+}
+
+function showProgGadsPage(base){
+  renderGlobal(base);
+  _showPage(base);
+  document.querySelectorAll('.nav-link').forEach(b=>b.classList.remove('active'));
+  const gb=document.getElementById('gb-'+base);if(gb)gb.classList.add('active');
+}
+function openCardModal(base,idx){
+  showProgGadsPage(base);
+  const items=base==='prog'?_progModalItems():_gadsModalItems();
+  history.pushState(null,'','#'+items[idx].hash);
+  openDetailModal(items,idx,base);
+}
+function openModalByHash(h,base){
+  const items=base==='prog'?_progModalItems():_gadsModalItems();
+  const idx=items.findIndex(it=>it.hash===h);
+  if(idx>=0)openDetailModal(items,idx,base);
+}
+
+function renderProgGadsHead(active){
+  const progCount=PROG_LEVIERS.length,gadsCount=GADS_CAMPAGNES.length;
+  const eyebrow=active==='prog'?progCount+' leviers':gadsCount+' types de campagnes';
+  const h1=active==='prog'?'Programmatique':'Google Ads';
+  const introTarget=active==='prog'?'un levier':'une campagne';
+  const introLead=active==='prog'
+    ?'Formats, placements et ciblages des '+progCount+' leviers du marché programmatique français.'
+    :'Objectifs, formats et ciblages des '+gadsCount+' types de campagnes Google Ads.';
+  return `<div class="page-head">
+    <div class="eyebrow"><span class="eyebrow-dot"></span>${eyebrow}</div>
+    <h1>${h1}</h1>
+    <p>${introLead} Cliquez sur ${introTarget} pour ouvrir sa fiche complète.</p>
+  </div>
+  <div class="seg" role="tablist" aria-label="Choisir Programmatique ou Google Ads" style="margin-bottom:24px">
+    <button type="button" role="tab" aria-selected="${active==='prog'}" class="${active==='prog'?'active':''}" onclick="nav('prog')">Programmatique ${progCount}</button>
+    <button type="button" role="tab" aria-selected="${active==='gads'}" class="${active==='gads'?'active':''}" onclick="nav('gads')">Google Ads ${gadsCount}</button>
+  </div>`;
+}
+
+function renderLeverCard(it,idx,base){
+  const num=String(idx+1).padStart(2,'0');
+  return `<button type="button" class="lever-card" onclick="openCardModal('${base}',${idx})">
+    <span class="lever-card-num">${num}</span>
+    <span class="pill lever-card-tag">${it.tag}</span>
+    <span class="lever-card-name">${it.title}</span>
+    <span class="lever-card-summary">${firstSentence(it.defText)}</span>
+    <span class="lever-card-link">Voir le détail →</span>
+  </button>`;
+}
+
+function renderProg(){
+  const items=_progModalItems();
+  let h=renderProgGadsHead('prog');
+  h+=`<div class="lever-grid">${items.map((it,i)=>renderLeverCard(it,i,'prog')).join('')}</div>`;
   document.getElementById('page-prog').innerHTML=h;
 }
 
@@ -811,35 +861,9 @@ const GADS_CAMPAGNES = [
 ];
 
 function renderGads(){
-  let h=`<div class="page-head"><h1>Google Ads</h1><p>Référentiel des types de campagnes Google Ads — objectifs, formats &amp; placements, et options de ciblage.</p></div>`;
-  h+=`<div class="prog-grid">`;
-  GADS_CAMPAGNES.forEach(camp=>{
-    h+=`<div class="prog-card">
-      <div class="prog-card-head">
-        <div class="prog-card-emoji">${camp.emoji}</div>
-        <div>
-          <div class="prog-card-name">${camp.name}</div>
-        </div>
-        <span class="prog-card-tag" style="color:${camp.tagColor};background:${camp.tagBg}">${camp.tag}</span>
-      </div>
-      <div class="prog-card-body">
-        <div class="prog-section">
-          <div class="prog-section-label">Objectif</div>
-          <div class="prog-section-text">${camp.objectif}</div>
-        </div>
-        <div class="prog-section">
-          <div class="prog-section-label">Formats &amp; Placements</div>
-          <div class="prog-tags">${camp.formats.map(f=>`<span class="prog-tag">${f}</span>`).join('')}</div>
-        </div>
-        <div class="prog-section">
-          <div class="prog-section-label">Ciblage</div>
-          <div class="prog-tags">${camp.ciblage.map(c=>`<span class="prog-tag">${c}</span>`).join('')}</div>
-        </div>
-      </div>
-    </div>`;
-  });
-  h+=`</div>`;
-  h+=`<div class="prog-notice">🛠️ Les paramètres de diffusion et d'enchères sont à affiner selon les objectifs, le budget et la maturité du compte Google Ads.</div>`;
+  const items=_gadsModalItems();
+  let h=renderProgGadsHead('gads');
+  h+=`<div class="lever-grid">${items.map((it,i)=>renderLeverCard(it,i,'gads')).join('')}</div>`;
   document.getElementById('page-gads').innerHTML=h;
 }
 
@@ -1400,7 +1424,7 @@ function buildSearchIdx(){
         _norm((camp.formats||[]).join(' ')),_norm((camp.ciblage||[]).join(' ')),
         'google','ads','google ads','sea','search','shopping','pmax','performance max','demand gen','application'];
       SEARCH_IDX.push({label:camp.name||('Campagne '+(i+1)), sub:'Google Ads · '+(camp.tag||''),
-        keywords:kws, action:()=>nav('gads')});
+        keywords:kws, action:()=>openCardModal('gads',i)});
     });
   }
 
@@ -1411,7 +1435,7 @@ function buildSearchIdx(){
         _norm((lev.placements||[]).join(' ')),_norm((lev.ciblage||[]).join(' ')),
         _norm(lev.interet||''),'programmatique','prog','levier','display','video'];
       SEARCH_IDX.push({label:lev.name||('Levier '+(i+1)), sub:'Programmatique · '+(lev.tag||''),
-        keywords:kws, action:()=>nav('prog')});
+        keywords:kws, action:()=>openCardModal('prog',i)});
     });
   }
 
