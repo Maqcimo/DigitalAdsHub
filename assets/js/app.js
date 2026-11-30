@@ -1041,6 +1041,7 @@ fetch('assets/data/overviews.json')
     if(document.getElementById('page-overview') && document.getElementById('page-overview').classList.contains('active')){
       renderOverview();
     }
+    renderHome();
   })
   .catch(e => console.warn('Could not load overviews.json', e));
 
@@ -1054,9 +1055,8 @@ function saveOverviews(){
   overviews = [...PRESET_OVERVIEWS, ...userOverviews];
 }
 
-function renderOverview(){
-  overviews = [...PRESET_OVERVIEWS, ...userOverviews];
-  const sorted=[...overviews].sort((a,b)=>{
+function getSortedOverviews(){
+  return [...overviews].sort((a,b)=>{
     const na=(a.name.match(/#(\d+)/)||[])[1];
     const nb=(b.name.match(/#(\d+)/)||[])[1];
     if(na&&nb) return Number(nb)-Number(na);
@@ -1064,6 +1064,11 @@ function renderOverview(){
     if(nb) return 1;
     return overviews.indexOf(a)-overviews.indexOf(b);
   });
+}
+
+function renderOverview(){
+  overviews = [...PRESET_OVERVIEWS, ...userOverviews];
+  const sorted=getSortedOverviews();
   let listHtml=`<div class="overview-list">`;
   sorted.forEach((ov)=>{
     const realIdx=overviews.indexOf(ov);
@@ -1140,6 +1145,14 @@ function viewOverview(i){
   const card=document.querySelector(`.ov-card[data-ov-idx="${i}"]`);
   if(card)card.classList.add('ov-active');
 }
+function openOverviewFromHome(i){
+  renderGlobal('overview');
+  _showPage('overview');
+  document.querySelectorAll('.nav-link').forEach(b=>b.classList.remove('active'));
+  const gb=document.getElementById('gb-overview');if(gb)gb.classList.add('active');
+  history.pushState(null,'','#overview');
+  viewOverview(i);
+}
 function closeOvViewer(){
   document.getElementById('pdfViewerContent').style.display='none';
   document.getElementById('pdfEmptyState').style.display='flex';
@@ -1160,10 +1173,155 @@ function deleteOverview(i){
 }
 
 // ═══════════════════════════════════════
+// HOME
+// ═══════════════════════════════════════
+function fmtEuroFR(v){
+  return v.toFixed(v<0.1?3:2).replace('.',',')+' €';
+}
+
+function heroQuickSearch(q){
+  const inp=document.getElementById('hero-search-input');
+  if(inp)inp.value=q;
+  doSearch(q);
+}
+
+function homeAnalyzeBrief(){
+  const ta=document.getElementById('home-reco-brief');
+  const text=ta?ta.value.trim():'';
+  try{localStorage.setItem('sah_reco_prefill',text);}catch(e){}
+  nav('reco');
+}
+
+function renderHome(){
+  const container=document.getElementById('page-home');
+  if(!container)return;
+  const platCount=Object.keys(P).length;
+  const progCount=PROG_LEVIERS.length;
+  const gadsCount=GADS_CAMPAGNES.length;
+  const sortedOv=getSortedOverviews();
+  const latestOv=sortedOv[0];
+  const latestNum=latestOv?(latestOv.name.match(/#(\d+)/)||[])[1]:null;
+  const prevOv=sortedOv.slice(1,4);
+
+  let h=`
+  <section class="home-hero">
+    <div class="home-hero-inner">
+      <div class="eyebrow eyebrow-on-dark"><span class="eyebrow-dot"></span>Référentiel media buying · marché français</div>
+      <h1 class="home-h1">Specs, coûts et leviers du digital, au même endroit.</h1>
+      <p class="home-sub">Formats, restrictions, KPIs de référence et veille stratégique pour piloter vos campagnes social, programmatique et Google Ads.</p>
+      <div class="home-search">
+        <label class="sr-only" for="hero-search-input">Rechercher dans le hub</label>
+        <div class="home-search-field">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="hero-search-input" type="text" placeholder="Ex. format Reels, CPM LinkedIn, Loi Évin…" oninput="doSearch(this.value)" autocomplete="off">
+        </div>
+        <button type="button" class="home-search-btn" onclick="doSearch(document.getElementById('hero-search-input').value)">Rechercher</button>
+      </div>
+      <div class="home-quick-pills">
+        <button type="button" onclick="heroQuickSearch('Formats TikTok')">Formats TikTok</button>
+        <button type="button" onclick="heroQuickSearch('CPM Meta')">CPM Meta</button>
+        <button type="button" onclick="heroQuickSearch('BVOD')">BVOD</button>
+        <button type="button" onclick="heroQuickSearch('Performance Max')">Performance Max</button>
+        <button type="button" onclick="heroQuickSearch('Loi Évin')">Loi Évin</button>
+      </div>
+      <div class="home-stats">
+        <div class="home-stat"><span class="home-stat-num">${platCount}</span><span class="home-stat-label">plateformes social ads</span></div>
+        <div class="home-stat"><span class="home-stat-num">${progCount}</span><span class="home-stat-label">leviers programmatiques</span></div>
+        <div class="home-stat"><span class="home-stat-num">${gadsCount}</span><span class="home-stat-label">types de campagnes Google Ads</span></div>
+        <div class="home-stat"><span class="home-stat-num">${latestNum?'#'+latestNum:'—'}</span><span class="home-stat-label">dernier Øverview</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reco-promo">
+    <div class="reco-promo-left">
+      <span class="pill reco-promo-pill">Nouveau · Recø.ai</span>
+      <h2>Collez un brief social ads, obtenez une recommandation média.</h2>
+      <p>L'IA analyse votre brief et le croise avec les benchmarks du hub pour proposer un plan prêt à discuter.</p>
+      <ol class="reco-steps">
+        <li><span class="reco-step-num">1</span>Réseaux à activer et objectif d'achat</li>
+        <li><span class="reco-step-num">2</span>Formats à pousser et durée de diffusion</li>
+        <li><span class="reco-step-num">3</span>Répartition budgétaire, coûts et volumes estimés</li>
+      </ol>
+    </div>
+    <div class="reco-promo-right">
+      <label for="home-reco-brief">Votre brief</label>
+      <textarea id="home-reco-brief" placeholder="Collez votre brief ici…"></textarea>
+      <button type="button" class="btn-accent" onclick="homeAnalyzeBrief()">Analyser le brief</button>
+    </div>
+  </section>
+
+  <div class="sec-title">Explorer le hub</div>
+  <div class="bento">
+    <div class="bento-tile bento-dark bento-span4" role="button" tabindex="0" onclick="nav('social')" aria-label="Social Ads — Formats, restrictions, KPIs et pixel par plateforme">
+      <div class="eyebrow eyebrow-on-dark">${platCount} plateformes</div>
+      <div class="bento-title">Social Ads</div>
+      <div class="bento-desc">Formats &amp; specs, restrictions de diffusion, KPIs de référence et configuration du tracking — pour chaque réseau social.</div>
+      <div class="bento-pills">${Object.values(P).map(p=>`<span class="pill">${p.name}</span>`).join('')}</div>
+    </div>`;
+
+  const sectorBars=[...BM.culturel.platforms].sort((a,b)=>b.cpm-a.cpm);
+  const maxCpm=sectorBars[0].cpm;
+  h+=`
+    <div class="bento-tile bento-span2">
+      <div class="eyebrow">Benchmarks</div>
+      <div class="bento-title" style="font-size:1rem">CPM — Secteur Culturel</div>
+      <div class="bm-bars">
+        ${sectorBars.map(p=>`<div class="bm-bar-row"><span class="bm-bar-label">${p.name}</span><div class="bm-bar-track"><div class="bm-bar-fill" style="width:${(p.cpm/maxCpm*100).toFixed(0)}%;background:${p.color}"></div></div><span class="bm-bar-val">${fmtEuroFR(p.cpm)}</span></div>`).join('')}
+      </div>
+      <button type="button" class="bento-link" onclick="nav('benchmarks')">Comparer culturel et grand public →</button>
+    </div>
+
+    <div class="bento-tile bento-span3" role="button" tabindex="0" onclick="nav('prog')" aria-label="Programmatique — Formats et leviers digitaux">
+      <div class="eyebrow">${progCount} leviers</div>
+      <div class="bento-title">Programmatique</div>
+      <div class="bento-desc">Vidéo Online, BVOD, AVOD, SVOD, Display, Audio et DOOH — définitions, placements, ciblages et acteurs clés du marché français.</div>
+      <div class="bento-pills">${PROG_LEVIERS.map(l=>`<span class="pill">${l.name}</span>`).join('')}</div>
+    </div>
+
+    <div class="bento-tile bento-span3" role="button" tabindex="0" onclick="nav('gads')" aria-label="Google Ads — Types de campagnes, formats et ciblages">
+      <div class="eyebrow">${gadsCount} types de campagnes</div>
+      <div class="bento-title">Google Ads</div>
+      <div class="bento-desc">SEA, Application, Performance Max, Shopping et Demand Gen — objectifs, formats &amp; placements et options de ciblage par type de campagne.</div>
+      <div class="bento-pills">${GADS_CAMPAGNES.map(c=>`<span class="pill">${c.name}</span>`).join('')}</div>
+    </div>
+
+    <div class="bento-tile bento-span4">
+      <div class="eyebrow">Øverview</div>
+      <div class="bento-title" style="font-size:1rem;margin-bottom:4px">Veille OPS &amp; Digitale</div>
+      ${latestOv?`
+      <div class="home-ov-latest">
+        <div class="home-ov-num">#${latestNum||'—'}</div>
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:13.5px">${latestOv.name}</div>
+          <div class="home-ov-date">${latestOv.date||''}</div>
+        </div>
+        <button type="button" class="bento-link" style="padding-top:0" onclick="openOverviewFromHome(${overviews.indexOf(latestOv)})">Lire le PDF →</button>
+      </div>`:'<div class="bento-desc">Aucune édition disponible pour le moment.</div>'}
+      ${prevOv.length?`<ul class="home-ov-prev">${prevOv.map(ov=>`<li><button type="button" onclick="openOverviewFromHome(${overviews.indexOf(ov)})">${ov.name}</button></li>`).join('')}</ul>`:''}
+      <button type="button" class="bento-link" onclick="nav('overview')">Toutes les éditions →</button>
+    </div>
+
+    <div class="bento-tile bento-span2">
+      <div class="eyebrow">Ressources</div>
+      <div class="bento-title" style="font-size:1rem">Définitions, À éviter, Légal</div>
+      <ul class="bento-resource-list">
+        <li><button type="button" onclick="nav('metrics')"><strong>Définitions</strong><span>Impressions, portée, vues, CTR, CPA…</span></button></li>
+        <li><button type="button" onclick="nav('traps')"><strong>À éviter</strong><span>Les 10 erreurs les plus coûteuses.</span></button></li>
+        <li><button type="button" onclick="nav('legal')"><strong>Légal</strong><span>Loi Sapin, Évin, RGPD, influenceurs…</span></button></li>
+      </ul>
+    </div>
+  </div>`;
+
+  container.innerHTML=h;
+}
+
+// ═══════════════════════════════════════
 // INIT
 // ═══════════════════════════════════════
 document.getElementById('yr').textContent=new Date().getFullYear();
 document.getElementById('mainNav').setAttribute('aria-label','Navigation principale');
+renderHome();
 // Apply the current hash on load (lazy rendering — each page is rendered on first visit)
 applyRoute(window.location.hash||'#home');
 // ─── MOTEUR DE RECHERCHE INTERNE ───
