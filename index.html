@@ -20,37 +20,35 @@
 <!-- TOPBAR -->
 <header id="topbar">
 <div class="topbar-inner">
-  <div class="logo" onclick="nav('home')" role="button" tabindex="0" aria-label="Accueil — Digital Ads Hub">
+  <div class="logo" onclick="nav('home')" role="button" tabindex="0" aria-label="Accueil — DigitalAdsHub">
     <div class="logo-name">
       <span class="logo-wordmark">DigitalAds</span><span class="logo-hub">Hub</span>
     </div>
-    <div class="logo-tagline">
-      <span class="logo-tagline-line"></span>
-      <a href="https://www.oconnection.fr/" target="_blank" rel="noopener"><img class="logo-tagline-img" src="https://www.oconnection.fr/wp-content/uploads/2024/07/Logo-OCONNECTION-blanc_H30-01.png" alt="Øconnection"></a>
-    </div>
-    <a href="https://www.oconnection.fr/" target="_blank" rel="noopener" style="display:none"><img src="assets/img/img-1.png" alt="Øconnection"></a>
-
+    <a class="logo-oconnection" href="https://www.oconnection.fr/" target="_blank" rel="noopener" onclick="event.stopPropagation()">ØCONNECTION</a>
   </div>
   <nav id="mainNav" aria-label="Navigation principale">
-    <button class="nav-home" onclick="nav('home');closeMobile()">Accueil</button>
-    <div class="nav-divider"></div>
-    <button class="nav-global nav-social" id="gb-social" onclick="nav('social');closeMobile()">Social Ads</button>
-    <button class="nav-global nav-prog" id="gb-prog" onclick="nav('prog');closeMobile()">Programmatique</button>
-    <button class="nav-global nav-gads" id="gb-gads" onclick="nav('gads');closeMobile()">Google Ads</button>
-    <button class="nav-global nav-bench" id="gb-benchmarks" onclick="nav('benchmarks');closeMobile()">Benchmarks</button>
-    <div class="nav-divider"></div>
-    <button class="nav-global" id="gb-overview" onclick="nav('overview');closeMobile()">Øverview</button>
+    <button class="nav-link" id="gb-home" onclick="nav('home');closeMobile()">Accueil</button>
+    <button class="nav-link" id="gb-social" onclick="nav('social');closeMobile()">Social Ads</button>
+    <button class="nav-link" id="gb-prog" onclick="nav('prog');closeMobile()">Programmatique</button>
+    <button class="nav-link" id="gb-gads" onclick="nav('gads');closeMobile()">Google Ads</button>
+    <button class="nav-link" id="gb-benchmarks" onclick="nav('benchmarks');closeMobile()">Benchmarks</button>
+    <button class="nav-link" id="gb-overview" onclick="nav('overview');closeMobile()">Øverview</button>
+    <button class="nav-link nav-link-reco" id="gb-reco" onclick="nav('reco');closeMobile()">Recø.ai<span class="pill-new">NOUVEAU</span></button>
   </nav>
   <div id="search-expand">
     <input id="search-input" type="text" placeholder="Rechercher…" oninput="doSearch(this.value)" onkeydown="if(event.key==='Escape')toggleSearch()" autocomplete="off">
   </div>
-  <button class="nav-search-btn" id="search-btn" onclick="toggleSearch()" title="Rechercher" aria-label="Recherche"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+  <button class="nav-search-btn" id="search-btn" onclick="toggleSearch()" title="Rechercher (⌘K)" aria-label="Recherche">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <span class="nav-search-label">Rechercher</span>
+    <span class="nav-search-kbd">⌘K</span>
+  </button>
   <button id="hamburger" type="button" aria-label="Ouvrir le menu de navigation" aria-expanded="false" aria-controls="mainNav" onclick="toggleMobile()"><span></span><span></span><span></span></button>
-</div>
 </div>
 <!-- SEARCH DROPDOWN -->
 <div class="search-dropdown" id="search-dropdown">
   <div class="search-results" id="search-results"></div>
+</div>
 </header>
 
 <!-- APP -->

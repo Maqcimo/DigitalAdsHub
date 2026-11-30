@@ -304,13 +304,15 @@ const _platCache=new Set();
 function applyRoute(hash){
   closeMobile();
   if(!hash||hash==='#'||hash==='#home'){
-    _showPage('home');return;
+    _showPage('home');
+    const gbHome=document.getElementById('gb-home');if(gbHome)gbHome.classList.add('active');
+    return;
   }
   const h=hash.replace('#','');
   if(GLOBAL_PAGES.includes(h)){
     renderGlobal(h);
     _showPage(h);
-    document.querySelectorAll('.nav-global').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.nav-link').forEach(b=>b.classList.remove('active'));
     const gb=document.getElementById('gb-'+h);if(gb)gb.classList.add('active');
     return;
   }
@@ -352,7 +354,7 @@ function switchTab(tab){
 // ── Internal: actually render & show a page
 function _showPage(page){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.querySelectorAll('.nav-global').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(b=>b.classList.remove('active'));
   document.getElementById('page-'+page).classList.add('active');
   window.scrollTo(0,0);
 }
@@ -1357,5 +1359,15 @@ document.addEventListener('keydown', function(e){
   if((e.key==='Enter'||e.key===' ')&&e.target.getAttribute('role')==='button'&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='A'){
     e.preventDefault();
     e.target.click();
+  }
+});
+
+// ── Cmd/Ctrl+K: open search from anywhere ──
+document.addEventListener('keydown', function(e){
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){
+    e.preventDefault();
+    const expand=document.getElementById('search-expand');
+    if(expand&&!expand.classList.contains('open'))toggleSearch();
+    else{const inp=document.getElementById('search-input');if(inp)inp.focus();}
   }
 });
