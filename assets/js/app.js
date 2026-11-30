@@ -306,7 +306,7 @@ function mk(type,c){
 // NAVIGATION — Hash-based routing
 // ═══════════════════════════════════════
 let curPlat=null,curTab='formats';
-const GLOBAL_PAGES=['benchmarks','metrics','traps','legal','overview','prog','social','gads'];
+const GLOBAL_PAGES=['benchmarks','metrics','traps','legal','overview','prog','social','gads','reco'];
 const _rendered=new Set();
 const _platCache=new Set();
 
@@ -603,6 +603,7 @@ function renderGlobal(page){
   else if(page==='traps')renderTraps();
   else if(page==='legal')renderLegal();
   else if(page==='overview')renderOverview();
+  else if(page==='reco')renderReco();
   _rendered.add(page);
 }
 
@@ -625,6 +626,7 @@ fetch('assets/data/benchmarks.json')
       renderBenchmarks();
     }
     renderHome();
+    if(typeof recoRefreshNetworkPills==='function') recoRefreshNetworkPills();
   })
   .catch(e => console.warn('Could not load benchmarks.json', e));
 
@@ -1374,6 +1376,11 @@ function buildSearchIdx(){
   SEARCH_IDX=[];
   const TABS=['formats','restrictions','kpi','pixel'];
   const TAB_LABELS={'formats':'Formats','restrictions':'Restrictions','kpi':'KPIs','pixel':'Pixel/Tag'};
+
+  // ── Recø.ai ──
+  SEARCH_IDX.push({label:'Recø.ai', sub:'Brief → recommandation média',
+    keywords:['reco','reco ai','recoai','ia','brief','recommandation','media planning'],
+    action:()=>nav('reco')});
 
   // ── Social Ads: platforms + individual format names ──
   Object.entries(P).forEach(([id,plat])=>{

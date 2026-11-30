@@ -144,6 +144,7 @@
       budget: round2(budget),
       dailyBudget: round2(dailyBudget),
       color: bm.color || null,
+      cpm: bm.cpm != null ? bm.cpm : null,
       impressions: null,
       clicks: null,
       views: null,
