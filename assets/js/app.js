@@ -1563,7 +1563,32 @@ function toggleSearch(){
     _srActiveIdx=-1;
   }
 }
-function _sgo(i){if(SEARCH_IDX[i]){SEARCH_IDX[i].action();toggleSearch();}}
+function _sgo(i){
+  if(SEARCH_IDX[i]){
+    SEARCH_IDX[i].action();
+    const expand=document.getElementById('search-expand');
+    if(expand && expand.classList.contains('open')) toggleSearch();
+    else closeSearchDropdown();
+  }
+}
+
+function closeSearchDropdown(){
+  const dropdown=document.getElementById('search-dropdown');
+  const res=document.getElementById('search-results');
+  if(dropdown) dropdown.classList.remove('open');
+  if(res) res.innerHTML='';
+  _srActiveIdx=-1;
+}
+
+// ── Click outside the search UI closes it ──
+document.addEventListener('click', e => {
+  if(e.target.closest('#search-expand') || e.target.closest('#search-btn') ||
+     e.target.closest('#search-dropdown') || e.target.closest('.home-search') ||
+     e.target.closest('.home-quick-pills')) return;
+  const expand=document.getElementById('search-expand');
+  if(expand && expand.classList.contains('open')){ toggleSearch(); return; }
+  closeSearchDropdown();
+});
 
 
 
