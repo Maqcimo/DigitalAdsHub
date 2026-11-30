@@ -9,7 +9,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - All user-facing content is in **French**, professional media-buying tone.
 - Technical platform terms stay in English (Performance Max, Demand Gen, in-market, lookalike…).
 - The character **Ø** is a brand marker — "Øverview", "Øconnection", **"Recø.ai"**. Never substitute with "O".
-- **Recø.ai** (nav entry with a "NOUVEAU" pill): an AI brief-to-media-recommendation feature. The AI explains the plan (networks, split, formats, calendar); a deterministic engine computes every number from the benchmarks. See `assets/js/reco-engine.js` and `api/` once Phase 2 lands.
+- **Recø.ai** (nav entry with a "NOUVEAU" pill): an AI brief-to-media-recommendation feature. The AI explains the plan (networks, split, formats, calendar); a deterministic engine computes every number from the benchmarks. See the "Recø.ai" subsection under Architecture.
 
 ## Architecture
 
@@ -20,10 +20,20 @@ index.html              ← Single HTML shell; all page containers pre-declared
 assets/
   js/app.js             ← All logic + all inline data
   js/modal.js           ← Reusable detail-modal component (Programmatique / Google Ads)
+  js/reco-engine.js     ← Recø.ai's pure calculation engine (no DOM, runnable in Node)
+  js/reco.js            ← Recø.ai page: form, API calls, results rendering
   css/style.css         ← All styles
   data/overviews.json   ← Øverview PDF metadata (lazy-loaded)
+  data/benchmarks.json  ← Benchmark data by sector (lazy-loaded; see Recø.ai section)
   pdf/                  ← PDF files served as static files, loaded on demand
   img/                  ← Static images (WebP preferred, loading="lazy" below the fold)
+api/                     ← Vercel serverless functions (Recø.ai only — see Recø.ai section)
+  parse-brief.js
+  reco.js
+  prompts/*.md
+  _lib/
+tests/
+  reco-engine.test.js   ← node tests/reco-engine.test.js (no framework)
 ```
 
 ### Data model (`app.js`)
@@ -35,7 +45,7 @@ All content is inline JS constants — no API, no CMS:
 | `P` | 11 Social Ads platforms (facebook, instagram, youtube, tiktok, linkedin, snapchat, reddit, pinterest, x, twitch, bereal). Each has `formats[]`, `restrictions[]`, `kpi{}`, `pixel{}`. |
 | `PROG_LEVIERS` | 7 programmatic channels (Vidéo Online, BVOD, AVOD, SVOD, Display, Audio, DOOH) |
 | `GADS_CAMPAGNES` | 5 Google Ads campaign types |
-| `BM` | Benchmark data by sector |
+| `BM` | Benchmark data by sector — loaded from `assets/data/benchmarks.json` (see Recø.ai section), starts as an empty-platforms shell until the fetch resolves |
 | `METRICS_DATA` | Key metrics definitions |
 | `TRAPS_DATA` | Common pitfalls |
 | `LEGAL_DATA` | Legal/compliance rules |
@@ -74,6 +84,22 @@ Programmatique and Google Ads cards open a shared, reusable modal instead of inl
 - `viewOverview(i)` handles **both** paths (file path for presets, base64 for uploads) — preserve both code paths.
 - New Øverview workflow: copy PDF to `assets/pdf/`, add entry at the **top** of `overviews.json` (newest first), keep numbering and date format consistent with existing entries.
 
+### Recø.ai
+
+Brief → structured fields (AI) → media plan (AI, qualitative only) → volumes and costs (deterministic engine). The split between "what the AI decides" and "what the engine computes" is enforced by the API's JSON schema, not just convention — `api/reco.js`'s schema has no field for any number except `sharePercent`, so the AI is structurally incapable of returning a volume or a cost.
+
+**Files:**
+- `assets/js/reco-engine.js` — pure functions (`computeReco`, `getNetworkBenchmark`, `daysBetween`, `withRange`). No DOM, no network, runnable in Node — `node tests/reco-engine.test.js` is the regression test. Takes `benchmarks` (the parsed `benchmarks.json`) as an explicit argument rather than reading a global, so it works identically in the browser and in tests.
+- `assets/js/reco.js` — the page: form state (`_recoState`), localStorage persistence (`sah_reco_state`, `sah_reco_prefill`), calls to `/api/parse-brief` and `/api/reco`, and all results rendering. `renderReco()` is the entry point called by `renderGlobal('reco')`.
+- `api/parse-brief.js` / `api/reco.js` — Vercel serverless functions (plain `module.exports = async (req, res) => …`, no SDK, calls OpenAI via `fetch`). Shared helpers in `api/_lib/`: `openai.js` (the fetch wrapper + 20s timeout), `rateLimit.js` (best-effort in-memory per-IP limit), `context-data.js` (a small hand-maintained copy of platform formats + legal highlights given to the AI as context — **not** read from `app.js`, since `app.js` executes DOM calls at load time and can't be `require()`d server-side; keep `context-data.js` loosely in sync when `P`/`LEGAL_DATA` change materially).
+- `api/prompts/parse-brief.md` / `api/prompts/reco.md` — the system prompts, in French, as plain Markdown. Edit these directly; no code change needed.
+
+**To edit the engine's behavior:** the `CONFIG` object at the top of `reco-engine.js` — `rangePercent` (±20% default), `minDailyBudgetByNetwork` (triggers the low-budget warning), `defaultSplitByObjective` (fallback split used when no network split is given, e.g. AI unavailable).
+
+**To edit the benchmarks:** `assets/data/benchmarks.json` directly — same file backs both the Benchmarks page/home bars (via `app.js`'s `BM`) and the Recø.ai engine (via `api/reco.js`'s `ALLOWED_NETWORKS`, derived from this file, and the browser's own fetch of it into `BM`). Adding a network here automatically becomes selectable in Recø.ai's network pills and in the AI's allowed-networks list — no other code change needed.
+
+**Front-end/back-end contract:** the front end sends `{sector, budgetHT, startDate, endDate, zone, target, objectives, assets, networksWanted, networksExcluded, rawBrief}` to both endpoints; both always respond `200` with the expected shape or a generic-French-message error object `{error:true, code, message}` (never a raw exception) — `reco.js` treats any `error:true` or unparsable response as "AI unavailable" and falls back to `RecoEngine.computeReco()` with the engine's own default split, showing a clear banner. A failed `fetch()` itself (not even an HTTP response — e.g. `/api` doesn't exist, as on a static-only host) is detected separately and shown as "Recø.ai fonctionne sur la version Vercel du site."
+
 ## Development
 
 No build step. Serve locally with:
@@ -81,6 +107,8 @@ No build step. Serve locally with:
 ```bash
 python3 -m http.server 8080
 ```
+
+Recø.ai's `/api` routes only run on Vercel (`vercel dev` locally, or the deployed preview/prod URL) — they 404/don't exist under the plain static server above, which `reco.js` handles gracefully (see Recø.ai section). They need `OPENAI_API_KEY` and `OPENAI_MODEL` set (see `.env.example`); never commit real values.
 
 ## Critical: file size constraint
 
