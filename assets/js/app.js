@@ -1553,12 +1553,13 @@ function toggleSearch(){
   if(open){
     closeMobile();
     if(SEARCH_IDX.length===0) buildSearchIdx();
+    if(inp)inp.tabIndex=0;
     setTimeout(()=>inp&&inp.focus(),60);
     document.addEventListener('keydown',_srHandleKey);
   } else {
     document.removeEventListener('keydown',_srHandleKey);
     if(dropdown) dropdown.classList.remove('open');
-    if(inp){inp.value='';const res=document.getElementById('search-results');if(res) res.innerHTML='';}
+    if(inp){inp.value='';inp.tabIndex=-1;const res=document.getElementById('search-results');if(res) res.innerHTML='';}
     _srActiveIdx=-1;
   }
 }
