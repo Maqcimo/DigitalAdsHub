@@ -617,7 +617,7 @@ const BM = {
 
 function fmtBM(v, suffix='€'){
   if(v===null||v===undefined) return '<span class="bm-na">—</span>';
-  return `<span class="bm-val" style="color:var(--text)">${v.toFixed(v<0.1?3:2)}${suffix}</span>`;
+  return `<span class="bm-val" style="color:var(--ink)">${v.toFixed(v<0.1?3:2)}${suffix}</span>`;
 }
 function fmtBMClass(v, suffix='€'){
   if(v===null||v===undefined) return '<span class="bm-metric-val na">—</span>';
