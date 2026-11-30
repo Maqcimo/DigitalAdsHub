@@ -10,8 +10,11 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPCEtLSBCYWNrZ3JvdW5kIHJvdW5kZWQgc3F1YXJlIC0tPgogIDxyZWN0IHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgcng9IjUiIGZpbGw9IiMwZjBmMGYiLz4KICAKICA8IS0tIEQg4oCUIGJsYW5jLCBwb3NpdGlvbiBnYXVjaGUgLS0+CiAgPHRleHQgeD0iMiIgeT0iMjIiIAogICAgICAgIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjaywgSW1wYWN0LCBzYW5zLXNlcmlmIiAKICAgICAgICBmb250LXdlaWdodD0iOTAwIiAKICAgICAgICBmb250LXNpemU9IjE3IiAKICAgICAgICBsZXR0ZXItc3BhY2luZz0iLTEiCiAgICAgICAgZmlsbD0iI2ZmZmZmZiI+RDwvdGV4dD4KICAKICA8IS0tIEEg4oCUIHJvdWdlIGFjY2VudCwgbMOpZ8OocmVtZW50IHN1csOpbGV2w6kgLS0+CiAgPHRleHQgeD0iMTEuNSIgeT0iMjEiIAogICAgICAgIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjaywgSW1wYWN0LCBzYW5zLXNlcmlmIiAKICAgICAgICBmb250LXdlaWdodD0iOTAwIiAKICAgICAgICBmb250LXNpemU9IjE3IiAKICAgICAgICBsZXR0ZXItc3BhY2luZz0iLTEiCiAgICAgICAgZmlsbD0iI2U4MzgwZCI+QTwvdGV4dD4KICAKICA8IS0tIEgg4oCUIGJsYW5jIC0tPgogIDx0ZXh0IHg9IjIxIiB5PSIyMiIgCiAgICAgICAgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLCBJbXBhY3QsIHNhbnMtc2VyaWYiIAogICAgICAgIGZvbnQtd2VpZ2h0PSI5MDAiIAogICAgICAgIGZvbnQtc2l6ZT0iMTciIAogICAgICAgIGxldHRlci1zcGFjaW5nPSItMSIKICAgICAgICBmaWxsPSIjZmZmZmZmIj5IPC90ZXh0PgogIAogIDwhLS0gQmFycmUgcm91Z2UgZW4gYmFzID0gbGlnbmUgZGUgZG9ubsOpZSAvIG1ldHJpYyBiYXIgLS0+CiAgPHJlY3QgeD0iMiIgeT0iMjUuNSIgd2lkdGg9IjI4IiBoZWlnaHQ9IjIuNSIgcng9IjEuMjUiIGZpbGw9IiNlODM4MGQiIG9wYWNpdHk9IjAuOSIvPgogIAogIDwhLS0gUGV0aXRzIHBvaW50cyBibGFuY3Mgc3VyIGxhIGJhcnJlID0gZGF0YSBwb2ludHMgLS0+CiAgPGNpcmNsZSBjeD0iNyIgY3k9IjI2Ljc1IiByPSIxLjI1IiBmaWxsPSIjZmZmZmZmIi8+CiAgPGNpcmNsZSBjeD0iMTYiIGN5PSIyNi43NSIgcj0iMS4yNSIgZmlsbD0iI2ZmZmZmZiIvPgogIDxjaXJjbGUgY3g9IjI1IiBjeT0iMjYuNzUiIHI9IjEuMjUiIGZpbGw9IiNmZmZmZmYiLz4KPC9zdmc+">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Playfair+Display:wght@700;800;900&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Poppins:wght@400;600;700;800&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/modal.js" defer></script>
+  <script src="assets/js/reco-engine.js" defer></script>
+  <script src="assets/js/reco.js" defer></script>
   <script src="assets/js/app.js" defer></script>
 </head>
 <body>
@@ -20,99 +23,50 @@
 <!-- TOPBAR -->
 <header id="topbar">
 <div class="topbar-inner">
-  <div class="logo" onclick="nav('home')" role="button" tabindex="0" aria-label="Accueil — Digital Ads Hub">
+  <div class="logo" onclick="nav('home')" role="button" tabindex="0" aria-label="Accueil — DigitalAdsHub">
     <div class="logo-name">
       <span class="logo-wordmark">DigitalAds</span><span class="logo-hub">Hub</span>
     </div>
-    <div class="logo-tagline">
-      <span class="logo-tagline-line"></span>
-      <a href="https://www.oconnection.fr/" target="_blank" rel="noopener"><img class="logo-tagline-img" src="https://www.oconnection.fr/wp-content/uploads/2024/07/Logo-OCONNECTION-blanc_H30-01.png" alt="Øconnection"></a>
-    </div>
-    <a href="https://www.oconnection.fr/" target="_blank" rel="noopener" style="display:none"><img src="assets/img/img-1.png" alt="Øconnection"></a>
-
+    <a class="logo-oconnection" href="https://www.oconnection.fr/" target="_blank" rel="noopener" onclick="event.stopPropagation()">ØCONNECTION</a>
   </div>
   <nav id="mainNav" aria-label="Navigation principale">
-    <button class="nav-home" onclick="nav('home');closeMobile()">Accueil</button>
-    <div class="nav-divider"></div>
-    <button class="nav-global nav-social" id="gb-social" onclick="nav('social');closeMobile()">Social Ads</button>
-    <button class="nav-global nav-prog" id="gb-prog" onclick="nav('prog');closeMobile()">Programmatique</button>
-    <button class="nav-global nav-gads" id="gb-gads" onclick="nav('gads');closeMobile()">Google Ads</button>
-    <button class="nav-global nav-bench" id="gb-benchmarks" onclick="nav('benchmarks');closeMobile()">Benchmarks</button>
-    <div class="nav-divider"></div>
-    <button class="nav-global" id="gb-overview" onclick="nav('overview');closeMobile()">Øverview</button>
+    <button class="nav-link" id="gb-home" onclick="nav('home');closeMobile()">Accueil</button>
+    <button class="nav-link" id="gb-social" onclick="nav('social');closeMobile()">Social Ads</button>
+    <button class="nav-link" id="gb-prog" onclick="nav('prog');closeMobile()">Programmatique</button>
+    <button class="nav-link" id="gb-gads" onclick="nav('gads');closeMobile()">Google Ads</button>
+    <button class="nav-link" id="gb-benchmarks" onclick="nav('benchmarks');closeMobile()">Benchmarks</button>
+    <button class="nav-link" id="gb-overview" onclick="nav('overview');closeMobile()">Øverview</button>
+    <button class="nav-link nav-link-reco" id="gb-reco" onclick="nav('reco');closeMobile()">Recø.ai<span class="pill-new">NOUVEAU</span></button>
   </nav>
   <div id="search-expand">
-    <input id="search-input" type="text" placeholder="Rechercher…" oninput="doSearch(this.value)" onkeydown="if(event.key==='Escape')toggleSearch()" autocomplete="off">
+    <input id="search-input" type="text" placeholder="Rechercher…" oninput="doSearch(this.value)" onkeydown="if(event.key==='Escape')toggleSearch()" autocomplete="off" tabindex="-1">
   </div>
-  <button class="nav-search-btn" id="search-btn" onclick="toggleSearch()" title="Rechercher" aria-label="Recherche"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+  <button class="nav-search-btn" id="search-btn" onclick="toggleSearch()" title="Rechercher (⌘K)" aria-label="Recherche">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <span class="nav-search-label">Rechercher</span>
+    <span class="nav-search-kbd">⌘K</span>
+  </button>
   <button id="hamburger" type="button" aria-label="Ouvrir le menu de navigation" aria-expanded="false" aria-controls="mainNav" onclick="toggleMobile()"><span></span><span></span><span></span></button>
-</div>
 </div>
 <!-- SEARCH DROPDOWN -->
 <div class="search-dropdown" id="search-dropdown">
   <div class="search-results" id="search-results"></div>
+</div>
 </header>
 
 <!-- APP -->
 <main id="app">
 
 <!-- ═══ HOME ═══ -->
-<div class="page active" id="page-home">
-
-  <div class="home-twin-grid">
-    <!-- Social Ads card -->
-    <div class="home-big-card home-big-card-social" onclick="nav('social')" role="button" tabindex="0" aria-label="Social Ads — Formats, restrictions et KPIs par plateforme">
-      <div class="hbc-tag hbc-tag-social">● 11 plateformes</div>
-      <div class="hbc-title">Social Ads</div>
-      <div class="hbc-desc">Formats &amp; specs, restrictions de diffusion, KPIs de référence et configuration du tracking — pour chaque réseau social.</div>
-      <div class="hbc-pills">
-        <span class="hbc-pill">Formats &amp; Specs</span>
-        <span class="hbc-pill">Restrictions</span>
-        <span class="hbc-pill">KPIs</span>
-        <span class="hbc-pill">Pixel &amp; Tracking</span>
-      </div>
-      <span class="hbc-arrow">→</span>
-    </div>
-    <!-- Programmatique card -->
-    <div class="home-big-card home-big-card-prog" onclick="nav('prog')" role="button" tabindex="0" aria-label="Programmatique — Formats et leviers digitaux">
-      <div class="hbc-tag hbc-tag-prog">● 7 leviers</div>
-      <div class="hbc-title">Programmatique</div>
-      <div class="hbc-desc">Vidéo Online, BVOD, AVOD, SVOD, Display, Audio et DOOH — définitions, placements, ciblages et acteurs clés du marché français.</div>
-      <div class="hbc-pills">
-        <span class="hbc-pill">Vidéo Online</span>
-        <span class="hbc-pill">BVOD / AVOD / SVOD</span>
-        <span class="hbc-pill">Display</span>
-        <span class="hbc-pill">Audio · DOOH</span>
-      </div>
-      <span class="hbc-arrow">→</span>
-    </div>
-    <!-- Google Ads card -->
-    <div class="home-big-card home-big-card-gads" onclick="nav('gads')" role="button" tabindex="0" aria-label="Google Ads — Types de campagnes, formats et ciblages">
-      <div class="hbc-tag hbc-tag-gads">● 5 types de campagnes</div>
-      <div class="hbc-title">Google Ads</div>
-      <div class="hbc-desc">SEA, Application, Performance Max, Shopping et Demand Gen — objectifs, formats &amp; placements et options de ciblage par type de campagne.</div>
-      <div class="hbc-pills">
-        <span class="hbc-pill">SEA · Search</span>
-        <span class="hbc-pill">Performance Max</span>
-        <span class="hbc-pill">Shopping</span>
-        <span class="hbc-pill">Demand Gen</span>
-      </div>
-      <span class="hbc-arrow">→</span>
-    </div>
-  </div>
-
-  <div class="sec-title" style="margin-top:4px;font-size:.95rem">Ressources transversales</div>
-  <div class="transv-grid">
-    <div class="transv-card" onclick="nav('benchmarks')" role="button" tabindex="0" aria-label="Benchmarks — Coûts par KPI"><span class="transv-icon">📈</span><div><div class="transv-title">Benchmarks</div><div class="transv-desc">Coûts par KPI par réseau social et secteur.</div></div></div>
-    <div class="transv-card" onclick="nav('metrics')" role="button" tabindex="0" aria-label="Définitions des métriques"><span class="transv-icon">📏</span><div><div class="transv-title">Définitions</div><div class="transv-desc">Impressions, portée, vues, CTR, CPA…</div></div></div>
-    <div class="transv-card" onclick="nav('traps')" role="button" tabindex="0" aria-label="À Éviter — Erreurs fréquentes"><span class="transv-icon">⚠️</span><div><div class="transv-title">À Éviter</div><div class="transv-desc">Les 10 erreurs les plus coûteuses.</div></div></div>
-    <div class="transv-card" onclick="nav('legal')" role="button" tabindex="0" aria-label="Légal — Cadre réglementaire français"><span class="transv-icon">⚖️</span><div><div class="transv-title">Légal</div><div class="transv-desc">Loi Sapin, Évin, RGPD, influenceurs…</div></div></div>
-    <div class="transv-card" onclick="nav('overview')" role="button" tabindex="0" aria-label="Øverview — Veille OPS & Digitale"><span class="transv-icon">📋</span><div><div class="transv-title">Øverview</div><div class="transv-desc">Veille OPS &amp; Digitale bimensuelle.</div></div></div>
-  </div>
-</div>
+<div class="page active" id="page-home"></div>
 
 <!-- ═══ SOCIAL ADS ═══ -->
 <div class="page" id="page-social">
+  <div class="page-head">
+    <div class="eyebrow"><span class="eyebrow-dot"></span>11 plateformes</div>
+    <h1>Social Ads</h1>
+    <p>Formats &amp; specs, restrictions de diffusion, KPIs de référence et configuration du tracking. Cliquez sur une plateforme pour ouvrir sa fiche complète.</p>
+  </div>
   <div class="platform-grid">
     <div class="p-card" onclick="openPlatform('facebook','formats')" role="button" tabindex="0" aria-label="Facebook — Formats, restrictions, KPIs et Pixel" style="background:linear-gradient(145deg,rgba(24,119,242,.07) 0%,#fff 60%)">
       <div class="p-card-head">
@@ -243,15 +197,16 @@
 
 <!-- ═══ PLATFORM PAGE ═══ -->
 <div class="page" id="page-platform">
-  <div class="plat-header" id="platHeader">
-    <div class="plat-header-icon" id="platIcon"></div>
-    <div><div class="plat-header-name" id="platName"></div><div class="plat-header-sub" id="platSub"></div></div>
+  <div class="page-head">
+    <div class="eyebrow"><span class="plat-dot" id="platDot"></span>Social Ads</div>
+    <h1 class="plat-h1"><span class="plat-icon-sm" id="platIcon"></span><span id="platName"></span></h1>
+    <p id="platSub"></p>
   </div>
-  <div class="sub-nav" id="subNav">
-    <button class="sub-tab active" onclick="switchTab('formats')">Formats & Specs</button>
-    <button class="sub-tab" onclick="switchTab('restrictions')">Restrictions</button>
-    <button class="sub-tab" id="kpi-tab" onclick="switchTab('kpi')">KPIs</button>
-    <button class="sub-tab" id="pixel-tab" onclick="switchTab('pixel')">Pixel & Tracking</button>
+  <div class="sub-nav" id="subNav" role="tablist" aria-label="Sections de la plateforme">
+    <button class="sub-tab active" type="button" role="tab" onclick="switchTab('formats')">Formats &amp; Specs</button>
+    <button class="sub-tab" type="button" role="tab" onclick="switchTab('restrictions')">Restrictions</button>
+    <button class="sub-tab" type="button" role="tab" id="kpi-tab" onclick="switchTab('kpi')">KPIs</button>
+    <button class="sub-tab" type="button" role="tab" id="pixel-tab" onclick="switchTab('pixel')">Pixel &amp; Tracking</button>
   </div>
   <div class="sub-page active" id="sp-formats"></div>
   <div class="sub-page" id="sp-restrictions"></div>
@@ -273,11 +228,13 @@
 <div class="page" id="page-legal"></div>
 <!-- ═══ OVERVIEW ═══ -->
 <div class="page" id="page-overview"></div>
+<!-- ═══ RECØ.AI ═══ -->
+<div class="page" id="page-reco"></div>
 
 </main>
 
 <footer>
-  <div>© <span id="yr"></span> Digital Ads Hub — Marché Français</div>
+  <div>© <span id="yr"></span> DigitalAdsHub · Marché français · une ressource <a href="https://www.oconnection.fr/" target="_blank" rel="noopener">Øconnection</a></div>
   <div class="footer-links">
     <a href="https://www.facebook.com/business/help" target="_blank">Meta Business</a>
     <a href="https://ads.tiktok.com/help" target="_blank">TikTok Ads</a>

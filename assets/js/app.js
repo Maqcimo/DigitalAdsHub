@@ -1,5 +1,15 @@
 
 // ═══════════════════════════════════════
+// ICONS (inline stroke SVG — replaces emoji across the UI)
+// ═══════════════════════════════════════
+const ICON_INFO='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>';
+const ICON_WARN='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+const ICON_OK='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+const ICON_CROSS='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>';
+const ICON_DOC='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>';
+const ICON_MUSIC='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
+
+// ═══════════════════════════════════════
 // DATA
 // ═══════════════════════════════════════
 const P = {
@@ -9,7 +19,7 @@ const P = {
     formats:[
       {name:'Image Unique',desc:'Format de base, universellement compatible. Idéal pour un message simple et direct.',ratio:'1:1 (carré) · 4:5 (portrait mobile)',size:'1080×1080 px · 1080×1350 px',weight:'30 Mo max',ext:'JPG, PNG',text:'125 car. (texte) · 40 car. (titre)',objs:['Notoriété','Trafic','Engagement','Conversions','Leads'],reco:'Le ratio 4:5 occupe +25% d\'espace en feed mobile. Message clé en haut. Texte limité sur l\'image.',mock:'square'},
       {name:'Vidéo In-Feed',desc:'Lecture automatique sans son dans le fil. Sous-titres indispensables (85% visionné sans son). Texte intro : 150 car. recommandés (600 max). Titre : 70 car. recommandés (200 max).',ratio:'1:1 · 4:5 (recommandé mobile) · 9:16 · 16:9',size:'1920×1080 (16:9) · 1080×1080 (1:1) · 1080×1350 (4:5) · 720×1280 (9:16)',weight:'4 Go max',ext:'MP4, MOV, GIF (H.264)',duration:'3s – 30 min (idéal : 15-30s awareness · <2 min considération)',text:'Intro : 150 car. recommandés, 600 max · Titre : 70 car. recommandés, 200 max',objs:['Notoriété','Trafic','Vues vidéo','Conversions','Engagement'],reco:'Message clé dans les 3 premières secondes. Toujours ajouter des sous-titres. Format 4:5 recommandé mobile (+25% écran). < 30fps.',mock:'video-feed'},
-      {name:'Carrousel',desc:'2 à 10 cartes scrollables. Idéal pour plusieurs produits ou une narration multi-étapes.',ratio:'1:1 par carte',size:'1080×1080 px par carte',weight:'30 Mo/image · 4 Go/vidéo',ext:'JPG, PNG, MP4',cards:'2 à 10 cartes',text:'40 car. (titre) · 125 car. (texte)',objs:['Trafic','Conversions','Leads','Ventes catalogue'],reco:'⚠️ Indisponible avec l\'objectif Engagement. Première carte = accroche forte. Raconter une histoire de gauche à droite.',mock:'carousel'},
+      {name:'Carrousel',desc:'2 à 10 cartes scrollables. Idéal pour plusieurs produits ou une narration multi-étapes.',ratio:'1:1 par carte',size:'1080×1080 px par carte',weight:'30 Mo/image · 4 Go/vidéo',ext:'JPG, PNG, MP4',cards:'2 à 10 cartes',text:'40 car. (titre) · 125 car. (texte)',objs:['Trafic','Conversions','Leads','Ventes catalogue'],reco:'Indisponible avec l\'objectif Engagement. Première carte = accroche forte. Raconter une histoire de gauche à droite.',mock:'carousel'},
       {name:'Stories / Reels',desc:'Format plein écran vertical immersif. Lecture automatique. Stickers interactifs disponibles.',ratio:'9:16 (obligatoire)',size:'1080×1920 px',weight:'4 Go max',ext:'MP4, MOV, JPG, PNG',duration:'Stories : 1-60s · Reels : 1s-15min (idéal : 15-60s)',text:'Garder 14% haut et 20% bas libres (UI)',objs:['Notoriété','Trafic','Vues vidéo','Conversions','Leads'],reco:'Format natif 9:16 obligatoire. Stickers interactifs disponibles (voir ci-dessous). CTA en overlay.',mock:'stories'},
       {name:'Collection',desc:'Visuel principal + 4 produits catalogue. Ouvre une Instant Experience in-app. E-commerce only.',ratio:'1:1 ou 4:5 (principal)',size:'1080×1080 px minimum',weight:'4 Go (vidéo) · 30 Mo (image)',ext:'MP4, JPG, PNG',text:'25 car. (titre)',objs:['Ventes catalogue','Trafic'],reco:'Nécessite un catalogue Facebook connecté. Réservé aux objectifs Ventes et Trafic. Indisponible en Notoriété/Engagement.',mock:'collection'},
     ],
@@ -40,7 +50,7 @@ const P = {
       {name:'Image Feed (Portrait)',desc:'Photo sponsorisée dans le fil Instagram. Format portrait 4:5 = maximum de surface sur mobile.',ratio:'1:1 (carré) · 4:5 (portrait)',size:'1080×1080 px · 1080×1350 px',weight:'30 Mo max',ext:'JPG, PNG',text:'125 car. · 1ère ligne visible avant "voir plus"',objs:['Notoriété','Trafic','Conversions','Engagement','Leads'],reco:'Le 4:5 portrait occupe +25% de surface en feed mobile. Image de qualité irréprochable — audience très exigeante visuellement.',mock:'square'},
       {name:'Reels Sponsorisés',desc:'Vidéo verticale plein écran dans le fil Reels. Format natif ultra-engageant. Style authentique attendu.',ratio:'9:16 (obligatoire)',size:'1080×1920 px',weight:'1 Go max',ext:'MP4, MOV',duration:'1s – 90s (idéal : 15-30s)',objs:['Notoriété','Trafic','Vues vidéo','Engagement','Conversions'],reco:'Contenu natif > contenu très produit. Trends musicales + transitions. Message clé dans les 3 premières secondes.',mock:'stories'},
       {name:'Stories avec Stickers Interactifs',desc:'Format plein écran entre stories. Les stickers interactifs permettent sondages, quiz, compte à rebours dans les publicités.',ratio:'9:16 (obligatoire)',size:'1080×1920 px',weight:'30 Mo (image) · 4 Go (vidéo)',ext:'JPG, PNG, MP4, MOV',duration:'Image : 5s · Vidéo : 1-60s',text:'Zone de sécurité : 250px haut / 400px bas',objs:['Notoriété','Trafic','Engagement','Conversions','Leads'],reco:'Idéal pour les offres flash et CTAs directs. Sticker Sondage = +3x de vues à 3s selon Meta. 1 seul CTA actif à la fois.',mock:'stories'},
-      {name:'Carrousel Instagram',desc:'2 à 10 cartes dans le feed. Narration visuelle et présentation de gamme produit.',ratio:'1:1 par carte',size:'1080×1080 px par carte',weight:'30 Mo/image',ext:'JPG, PNG',cards:'2 à 10 cartes',text:'125 car. · La 1ère image est la plus vue',objs:['Trafic','Conversions','Leads'],reco:'⚠️ Indisponible avec Engagement. Première carte = forte accroche. Raconter une histoire en plusieurs slides.',mock:'carousel'},
+      {name:'Carrousel Instagram',desc:'2 à 10 cartes dans le feed. Narration visuelle et présentation de gamme produit.',ratio:'1:1 par carte',size:'1080×1080 px par carte',weight:'30 Mo/image',ext:'JPG, PNG',cards:'2 à 10 cartes',text:'125 car. · La 1ère image est la plus vue',objs:['Trafic','Conversions','Leads'],reco:'Indisponible avec Engagement. Première carte = forte accroche. Raconter une histoire en plusieurs slides.',mock:'carousel'},
       {name:'Explore Ads',desc:'Publicités dans l\'onglet Explore (loupe). Touche des utilisateurs en mode découverte active.',ratio:'1:1 · 4:5 · 9:16',size:'1080×1080 px recommandé',weight:'30 Mo max',ext:'JPG, PNG, MP4',text:'125 car.',objs:['Notoriété','Trafic','Conversions'],reco:'Audience en phase de découverte = fort intent d\'acquisition. Idéal pour toucher de nouvelles audiences non exposées à la marque.',mock:'square'},
     ],
     restrictions:[
@@ -63,7 +73,7 @@ const P = {
     formats:[
       {name:'Instream Skippable',desc:'Passable après 5s. Diffusée avant/pendant/après une vidéo YouTube. Format le plus utilisé.',ratio:'16:9',size:'1920×1080 px recommandé',weight:'1 Go max',ext:'MP4, MOV, AVI',duration:'12s minimum (idéal : 15-30s)',objs:['Notoriété','Trafic','Vues vidéo','Conversions'],reco:'Message clé dans les 5 premières secondes (avant skip). Branding dès la 1ère seconde. CTA verbal + overlay cliquable.',mock:'video-16-9'},
       {name:'Bumper Ad (6 secondes)',desc:'Vidéo non passable de 6 secondes maximum. Format de rappel et mémorisation.',ratio:'16:9',size:'1920×1080 px',weight:'1 Go max',ext:'MP4',duration:'6 secondes maximum obligatoire',objs:['Notoriété','Mémorisation'],reco:'À combiner avec des Instream pour ancrer le message. Un seul message fort, aucune distraction. Idéal en fin de campagne.',mock:'video-16-9'},
-      {name:'Non-Skippable (15-30s)',desc:'Vidéo non passable. L\'audience regarde intégralement. Uniquement en achat CPM notoriété.',ratio:'16:9',size:'1920×1080 px',weight:'1 Go max',ext:'MP4',duration:'15 à 30 secondes (pas plus)',objs:['Notoriété uniquement'],reco:'⚠️ Uniquement en objectif Notoriété (CPM). Indisponible pour Trafic ou Conversions. Grandes campagnes de lancement uniquement.',mock:'video-16-9'},
+      {name:'Non-Skippable (15-30s)',desc:'Vidéo non passable. L\'audience regarde intégralement. Uniquement en achat CPM notoriété.',ratio:'16:9',size:'1920×1080 px',weight:'1 Go max',ext:'MP4',duration:'15 à 30 secondes (pas plus)',objs:['Notoriété uniquement'],reco:'Uniquement en objectif Notoriété (CPM). Indisponible pour Trafic ou Conversions. Grandes campagnes de lancement uniquement.',mock:'video-16-9'},
       {name:'In-Feed Video (Discovery)',desc:'Résultats de recherche YouTube et suggestions. Touche une audience en intent actif.',ratio:'16:9',size:'Vignette 1280×720 px',weight:'1 Go max',ext:'MP4',duration:'Illimitée',text:'Titre : 100 car. · Description : 2×35 car.',objs:['Trafic','Notoriété','Vues vidéo'],reco:'Vignette soignée = facteur clé. Cibler des mots-clés pertinents. Idéal pour audiences qualifiées en intent.',mock:'video-16-9'},
       {name:'YouTube Shorts Ads',desc:'Publicités entre YouTube Shorts (vidéos verticales courtes). Format en pleine expansion.',ratio:'9:16',size:'1080×1920 px',weight:'1 Go max',ext:'MP4',duration:'60 secondes maximum',objs:['Notoriété','Trafic'],reco:'Format en évolution, métriques encore moins fiables. Vidéos nativement verticales obligatoires. Budget de test recommandé.',mock:'stories'},
     ],
@@ -137,7 +147,7 @@ const P = {
     formats:[
       {name:'Snap Ad (Vidéo)',desc:'Vidéo plein écran entre stories d\'amis. Lecture automatique avec son (rare avantage).',ratio:'9:16 (obligatoire)',size:'1080×1920 px',weight:'1 Go max',ext:'MP4, MOV',duration:'3s – 3min (idéal : 3-10s)',text:'Marque : 25 car. · Titre : 34 car.',objs:['Notoriété','Trafic','Vues vidéo','Conversions','Leads'],reco:'Vidéo courte et punchy. Message et CTA dans les 3 premières secondes. Son activé par défaut = avantage unique.',mock:'stories'},
       {name:'Story Ads',desc:'Série de 3 à 20 Snaps dans l\'onglet Discover. Narration de marque multi-étapes.',ratio:'9:16',size:'1080×1920 px par snap',weight:'32 Mo par snap',ext:'MP4, MOV, JPG, PNG',duration:'Jusqu\'à 20 snaps · max 10s/snap',objs:['Notoriété','Trafic','Engagement'],reco:'Chaque snap doit pouvoir fonctionner seul. Idéal pour du storytelling produit multi-étapes.',mock:'stories'},
-      {name:'Collection Ads',desc:'Vidéo principale + 4 vignettes produits. Swipe-up vers le catalogue. Idéal retail.',ratio:'9:16 (vidéo) · 1:1 (vignettes)',size:'1080×1920 px (vidéo) · 160×160 px (vignettes)',weight:'32 Mo vidéo',ext:'MP4, JPG, PNG',duration:'3s – 3min',text:'25 car. par vignette',objs:['Ventes','Trafic'],reco:'⚠️ Indisponible pour Notoriété et Engagement. Nécessite un catalogue produit connecté.',mock:'collection'},
+      {name:'Collection Ads',desc:'Vidéo principale + 4 vignettes produits. Swipe-up vers le catalogue. Idéal retail.',ratio:'9:16 (vidéo) · 1:1 (vignettes)',size:'1080×1920 px (vidéo) · 160×160 px (vignettes)',weight:'32 Mo vidéo',ext:'MP4, JPG, PNG',duration:'3s – 3min',text:'25 car. par vignette',objs:['Ventes','Trafic'],reco:'Indisponible pour Notoriété et Engagement. Nécessite un catalogue produit connecté.',mock:'collection'},
       {name:'AR Lens',desc:'Filtre réalité augmentée interactif que les Snapchatters utilisent et partagent.',ratio:'9:16',size:'Variable',weight:'8 Mo max',ext:'Créé via Lens Studio',objs:['Engagement','Notoriété','UGC'],reco:'Nécessite un prestataire créatif spécialisé ou Lens Studio. Budget de production élevé mais fort potentiel viral.',mock:'stories'},
     ],
     restrictions:[
@@ -175,7 +185,7 @@ const P = {
     formats:[
       {name:'Pin Statique',desc:'Image sponsorisée dans le fil. Format de base très efficace pour l\'intent d\'achat.',ratio:'2:3 (recommandé) · 1:1',size:'1000×1500 px · 1000×1000 px',weight:'20 Mo max',ext:'JPG, PNG',text:'Titre : 100 car. · Description : 500 car. (indexé SEO)',objs:['Notoriété','Trafic','Conversions','Leads'],reco:'2:3 = maximum de surface dans le fil. Texte sur l\'image améliore les perfs. Description riche = meilleur SEO Pinterest.',mock:'portrait'},
       {name:'Vidéo Pin Standard',desc:'Vidéo en autoplay. Idéal pour tutoriels, recettes, démonstrations.',ratio:'9:16 · 1:1 · 16:9',size:'1080×1920 px (idéal)',weight:'2 Go max',ext:'MP4, MOV',duration:'4s – 15min (idéal : 6-15s)',objs:['Notoriété','Vues vidéo','Trafic'],reco:'Tutoriels et "how-to" très performants. Description détaillée pour le référencement interne Pinterest.',mock:'stories'},
-      {name:'Max Width Video',desc:'Vidéo toute largeur du fil Pinterest. Format très impactant. Notoriété uniquement.',ratio:'1:1 · 16:9',size:'1080×1080 px',weight:'2 Go max',ext:'MP4',duration:'4s – 15min',objs:['Notoriété uniquement'],reco:'⚠️ Format réservé à la Notoriété. Indisponible pour Conversion et Leads. Grandes campagnes branding uniquement.',mock:'video-16-9'},
+      {name:'Max Width Video',desc:'Vidéo toute largeur du fil Pinterest. Format très impactant. Notoriété uniquement.',ratio:'1:1 · 16:9',size:'1080×1080 px',weight:'2 Go max',ext:'MP4',duration:'4s – 15min',objs:['Notoriété uniquement'],reco:'Format réservé à la Notoriété. Indisponible pour Conversion et Leads. Grandes campagnes branding uniquement.',mock:'video-16-9'},
       {name:'Collections (Shopping Ads)',desc:'Pin principal + 4 produits catalogue. E-commerce mode, maison, beauté.',ratio:'1:1 (produits) · 2:3 (principal)',size:'1000×1500 px (principal)',weight:'20 Mo max',ext:'JPG, PNG, MP4',objs:['Ventes catalogue','Trafic'],reco:'Nécessite un catalogue produit connecté. Indisponible pour Notoriété et Engagement pur. Très fort pour le retail.',mock:'collection'},
     ],
     restrictions:[
@@ -262,16 +272,16 @@ const P = {
 // STICKERS DATA (Meta / Instagram)
 // ═══════════════════════════════════════
 const STICKERS = [
-  {icon:'📊',name:'Sondage',desc:'2 réponses personnalisables (texte ou emoji). Les utilisateurs votent et voient les résultats en temps réel.',status:'ads',statusLabel:'✅ Disponible en Pub',impact:'+3x vues vidéo à 3s selon Meta. 60% des entreprises l\'utilisent en organique.'},
-  {icon:'❓',name:'Quiz',desc:'Question avec 4 réponses possibles dont une correcte. Génère de l\'engagement et teste les connaissances sur votre marque.',status:'ads',statusLabel:'✅ Disponible en Pub',impact:'Idéal pour éducation de marque et génération de lead interactif.'},
-  {icon:'😍',name:'Curseur Emoji',desc:'Curseur interactif de 0 à 100% avec un emoji personnalisable. Réponse plus nuancée qu\'un simple oui/non.',status:'ads',statusLabel:'✅ Disponible en Pub',impact:'Plus ludique qu\'un sondage binaire. Fort engagement spontané.'},
-  {icon:'⏰',name:'Compte à rebours',desc:'Timer vers une date/heure définie. Les utilisateurs peuvent activer un rappel ou partager le compte à rebours.',status:'ads',statusLabel:'✅ Disponible en Pub',impact:'Idéal pour lancements produit, offres flash, événements. Crée de l\'urgence.'},
-  {icon:'💬',name:'Question ouverte',desc:'Boîte de question permettant aux utilisateurs de saisir une réponse libre. Session Q&R.',status:'ads',statusLabel:'✅ Disponible en Pub (Partnership Ads)',impact:'Excellent pour connaître les attentes de l\'audience. Engagement qualitatif.'},
-  {icon:'🔗',name:'Sticker Lien',desc:'En organique : lien cliquable overlay. En publicité : automatiquement remplacé par le bouton d\'action (CTA) en bas d\'écran.',status:'auto',statusLabel:'⚙️ Auto-converti en Pub',impact:'Dans une story sponsorisée, le lien devient le bouton CTA. Ne pas les combiner.'},
-  {icon:'#️⃣',name:'Hashtag',desc:'Tag de hashtag cliquable. Disponible dans les publicités en partenariat (Partnership Ads).',status:'partnership',statusLabel:'✅ Partnership Ads only',impact:'Augmente la visibilité et l\'association à une tendance ou une campagne.'},
-  {icon:'📍',name:'Localisation',desc:'Tag de lieu cliquable. Disponible dans les publicités en partenariat.',status:'partnership',statusLabel:'✅ Partnership Ads only',impact:'Utile pour les marques locales ou les événements physiques.'},
-  {icon:'🎵',name:'Musique',desc:'Sticker musique avec affichage du titre et de l\'artiste. N\'est PAS compatible avec les publicités sponsorisées.',status:'blocked',statusLabel:'❌ Non disponible en Pub',impact:''},
-  {icon:'✂️',name:'Découpages & Dévoiler',desc:'Effets visuels créatifs arrivés en mai 2024. Non compatibles avec les publicités sponsorisées.',status:'blocked',statusLabel:'❌ Non disponible en Pub',impact:''},
+  {name:'Sondage',desc:'2 réponses personnalisables (texte ou emoji). Les utilisateurs votent et voient les résultats en temps réel.',status:'ads',statusLabel:'Disponible en Pub',impact:'+3x vues vidéo à 3s selon Meta. 60% des entreprises l\'utilisent en organique.'},
+  {name:'Quiz',desc:'Question avec 4 réponses possibles dont une correcte. Génère de l\'engagement et teste les connaissances sur votre marque.',status:'ads',statusLabel:'Disponible en Pub',impact:'Idéal pour éducation de marque et génération de lead interactif.'},
+  {name:'Curseur Emoji',desc:'Curseur interactif de 0 à 100% avec un emoji personnalisable. Réponse plus nuancée qu\'un simple oui/non.',status:'ads',statusLabel:'Disponible en Pub',impact:'Plus ludique qu\'un sondage binaire. Fort engagement spontané.'},
+  {name:'Compte à rebours',desc:'Timer vers une date/heure définie. Les utilisateurs peuvent activer un rappel ou partager le compte à rebours.',status:'ads',statusLabel:'Disponible en Pub',impact:'Idéal pour lancements produit, offres flash, événements. Crée de l\'urgence.'},
+  {name:'Question ouverte',desc:'Boîte de question permettant aux utilisateurs de saisir une réponse libre. Session Q&R.',status:'ads',statusLabel:'Disponible en Pub (Partnership Ads)',impact:'Excellent pour connaître les attentes de l\'audience. Engagement qualitatif.'},
+  {name:'Sticker Lien',desc:'En organique : lien cliquable overlay. En publicité : automatiquement remplacé par le bouton d\'action (CTA) en bas d\'écran.',status:'auto',statusLabel:'Auto-converti en Pub',impact:'Dans une story sponsorisée, le lien devient le bouton CTA. Ne pas les combiner.'},
+  {name:'Hashtag',desc:'Tag de hashtag cliquable. Disponible dans les publicités en partenariat (Partnership Ads).',status:'partnership',statusLabel:'Partnership Ads only',impact:'Augmente la visibilité et l\'association à une tendance ou une campagne.'},
+  {name:'Localisation',desc:'Tag de lieu cliquable. Disponible dans les publicités en partenariat.',status:'partnership',statusLabel:'Partnership Ads only',impact:'Utile pour les marques locales ou les événements physiques.'},
+  {name:'Musique',desc:'Sticker musique avec affichage du titre et de l\'artiste. N\'est PAS compatible avec les publicités sponsorisées.',status:'blocked',statusLabel:'Non disponible en Pub',impact:''},
+  {name:'Découpages & Dévoiler',desc:'Effets visuels créatifs arrivés en mai 2024. Non compatibles avec les publicités sponsorisées.',status:'blocked',statusLabel:'Non disponible en Pub',impact:''},
 ];
 
 // ═══════════════════════════════════════
@@ -287,7 +297,7 @@ function mk(type,c){
     portrait:`<div class="mock-wrap"><div class="mock" style="width:56px;height:84px;background:linear-gradient(170deg,${c}22,${c}44);border:2px solid ${c}33"><div style="width:24px;height:24px;border-radius:50%;background:${c}44"></div><div class="mock-lbl">2:3</div></div></div>`,
     collection:`<div class="mock-wrap"><div style="display:flex;flex-direction:column;gap:4px;width:88px"><div class="mock" style="height:50px;background:linear-gradient(135deg,${c}22,${c}44);border:2px solid ${c}33;font-size:10px;color:${c}">Principal</div><div style="display:flex;gap:3px">${[0,1,2,3].map(()=>`<div style="flex:1;height:22px;border-radius:4px;background:${c}22;border:1px solid ${c}33"></div>`).join('')}</div></div></div>`,
     message:`<div class="mock-wrap"><div class="mock" style="width:110px;height:64px;background:#f0f4ff;border:2px solid ${c}44;padding:8px;flex-direction:column;align-items:flex-start;gap:5px"><div style="display:flex;align-items:center;gap:5px"><div style="width:14px;height:14px;border-radius:50%;background:${c}"></div><div style="width:50px;height:4px;border-radius:2px;background:${c}44"></div></div><div style="width:100%;height:3px;border-radius:2px;background:${c}22"></div><div style="width:80%;height:3px;border-radius:2px;background:${c}22"></div></div></div>`,
-    'text-post':`<div class="mock-wrap"><div class="mock" style="width:120px;height:58px;background:#f8f7f4;border:2px solid #ddd;padding:8px;align-items:flex-start;flex-direction:column;gap:4px"><div style="width:80px;height:5px;border-radius:3px;background:#ccc"></div><div style="width:100%;height:3px;border-radius:2px;background:#e8e8e8"></div><div style="width:90%;height:3px;border-radius:2px;background:#e8e8e8"></div><div style="display:flex;gap:8px;margin-top:4px;font-size:8px;color:#aaa"><span>▲ Up</span><span>💬</span></div></div></div>`
+    'text-post':`<div class="mock-wrap"><div class="mock" style="width:120px;height:58px;background:#f8f7f4;border:2px solid #ddd;padding:8px;align-items:flex-start;flex-direction:column;gap:4px"><div style="width:80px;height:5px;border-radius:3px;background:#ccc"></div><div style="width:100%;height:3px;border-radius:2px;background:#e8e8e8"></div><div style="width:90%;height:3px;border-radius:2px;background:#e8e8e8"></div><div style="display:flex;gap:8px;margin-top:4px;font-size:8px;color:#aaa"><span>▲ Up</span></div></div></div>`
   };
   return s[type]||s['square'];
 }
@@ -296,7 +306,7 @@ function mk(type,c){
 // NAVIGATION — Hash-based routing
 // ═══════════════════════════════════════
 let curPlat=null,curTab='formats';
-const GLOBAL_PAGES=['benchmarks','metrics','traps','legal','overview','prog','social','gads'];
+const GLOBAL_PAGES=['benchmarks','metrics','traps','legal','overview','prog','social','gads','reco'];
 const _rendered=new Set();
 const _platCache=new Set();
 
@@ -304,13 +314,22 @@ const _platCache=new Set();
 function applyRoute(hash){
   closeMobile();
   if(!hash||hash==='#'||hash==='#home'){
-    _showPage('home');return;
+    _showPage('home');
+    const gbHome=document.getElementById('gb-home');if(gbHome)gbHome.classList.add('active');
+    return;
   }
   const h=hash.replace('#','');
+  // Deep link into a Programmatique/Google Ads detail modal: #prog-bvod, #gads-campagne-sea
+  if(h.startsWith('prog-')||h.startsWith('gads-')){
+    const base=h.startsWith('prog-')?'prog':'gads';
+    showProgGadsPage(base);
+    openModalByHash(h,base);
+    return;
+  }
   if(GLOBAL_PAGES.includes(h)){
     renderGlobal(h);
     _showPage(h);
-    document.querySelectorAll('.nav-global').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.nav-link').forEach(b=>b.classList.remove('active'));
     const gb=document.getElementById('gb-'+h);if(gb)gb.classList.add('active');
     return;
   }
@@ -352,7 +371,7 @@ function switchTab(tab){
 // ── Internal: actually render & show a page
 function _showPage(page){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.querySelectorAll('.nav-global').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(b=>b.classList.remove('active'));
   document.getElementById('page-'+page).classList.add('active');
   window.scrollTo(0,0);
 }
@@ -360,7 +379,7 @@ function _showPage(page){
 function _loadPlatform(p,tab){
   curPlat=p;curTab=tab;
   const data=P[p];
-  document.getElementById('platHeader').style.background=data.color;
+  document.getElementById('platDot').style.background=data.color;
   document.getElementById('platIcon').innerHTML=data.icon;
   document.getElementById('platName').textContent=data.name+' Ads';
   document.getElementById('platSub').textContent=data.sub;
@@ -428,12 +447,12 @@ function renderPlatformAll(p){
 
 function renderFormats(p){
   const d=P[p];const c=d.color;
-  let h=`<div class="notice notice-info"><span class="notice-icon">ℹ️</span><div>Spécifications issues des docs officielles (2025). À vérifier régulièrement sur les business centers. <a href="${officialLink(p)}" target="_blank" style="color:${c};font-weight:600">${officialLinkLabel(p)} →</a></div></div>`;
+  let h=`<div class="notice notice-info"><span class="notice-icon">${ICON_INFO}</span><div>Spécifications issues des docs officielles (2025). À vérifier régulièrement sur les business centers. <a href="${officialLink(p)}" target="_blank" style="color:${c};font-weight:600">${officialLinkLabel(p)} →</a></div></div>`;
   
   // Music library
   if(d.hasMusic){
     h+=`<div class="music-box">
-      <div class="music-box-icon">🎵</div>
+      <div class="music-box-icon">${ICON_MUSIC}</div>
       <div style="flex:1">
         <div class="music-box-title">${d.musicLabel}</div>
         <div class="music-box-desc">${d.musicNote}</div>
@@ -463,7 +482,7 @@ function renderFormats(p){
           ${f.text?`<tr><td>Texte</td><td>${f.text}</td></tr>`:''}
           <tr><td>Objectifs</td><td>${obj}</td></tr>
         </table>
-        <div class="reco"><strong>💡 Reco :</strong> ${f.reco}</div>
+        <div class="reco"><strong>Reco :</strong> ${f.reco}</div>
       </div>
     </div>`;
   });
@@ -471,14 +490,14 @@ function renderFormats(p){
 
   // Stickers section (Meta/Instagram)
   if(d.hasStickers){
-    h+=`<div style="margin-top:32px"><div class="sec-h2" style="color:${c}">🎯 Stickers Interactifs Stories — Facebook & Instagram</div>
-    <div class="notice notice-ok"><span class="notice-icon">✅</span><div>Les stickers interactifs peuvent être utilisés dans les publicités Stories sur Facebook et Instagram. Ils augmentent significativement l'engagement et la mémorisation. <strong>Règle importante :</strong> dans une story sponsorisée, le bouton CTA (lien) est unique et ne peut pas être combiné avec d'autres stickers interactifs simultanément.</div></div>
+    h+=`<div style="margin-top:32px"><div class="sec-h2" style="color:${c}">Stickers interactifs Stories — Facebook &amp; Instagram</div>
+    <div class="notice notice-ok"><span class="notice-icon">${ICON_OK}</span><div>Les stickers interactifs peuvent être utilisés dans les publicités Stories sur Facebook et Instagram. Ils augmentent significativement l'engagement et la mémorisation. <strong>Règle importante :</strong> dans une story sponsorisée, le bouton CTA (lien) est unique et ne peut pas être combiné avec d'autres stickers interactifs simultanément.</div></div>
     <div class="sticker-grid">`;
-    STICKERS.forEach(s=>{
+    STICKERS.forEach((s,si)=>{
       const sColor={ads:c,partnership:'#f0b429',auto:'#888',blocked:'#c0392b'};
       const sc=sColor[s.status]||c;
       h+=`<div class="sticker-card">
-        <div class="sticker-icon">${s.icon}</div>
+        <div class="sticker-icon" style="color:${sc}">${String(si+1).padStart(2,'0')}</div>
         <div class="sticker-name">${s.name}</div>
         <div class="sticker-desc">${s.desc}</div>
         <span class="sticker-badge" style="background:${sc}22;color:${sc}">${s.statusLabel}</span>
@@ -491,23 +510,28 @@ function renderFormats(p){
   document.getElementById('sp-formats').innerHTML=h;
 }
 
+const STATUS_ICON={'❌':{icon:ICON_CROSS,label:'Interdit',bg:'var(--err-bg)',color:'var(--err)'},'⚠️':{icon:ICON_WARN,label:'Limité',bg:'var(--warn-bg)',color:'var(--warn)'},'✅':{icon:ICON_OK,label:'Recommandé',bg:'var(--ok-bg)',color:'var(--ok)'}};
+function statusCell(status){
+  const s=STATUS_ICON[status];
+  if(!s)return '<td class="status-cell"></td>';
+  return `<td class="status-cell" style="background:${s.bg};color:${s.color}" title="${s.label}" aria-label="${s.label}">${s.icon}</td>`;
+}
 function renderRestrictions(p){
   const d=P[p];const c=d.color;
-  let h=`<div class="notice notice-warn"><span class="notice-icon">⚠️</span><div><strong>Légende :</strong> ❌ Techniquement impossible &nbsp;|&nbsp; ⚠️ Fortement déconseillé ou limité &nbsp;|&nbsp; ✅ Recommandé</div></div>`;
+  let h=`<div class="notice notice-warn"><span class="notice-icon">${ICON_WARN}</span><div><strong>Légende :</strong> ${ICON_CROSS} Techniquement impossible &nbsp;|&nbsp; ${ICON_WARN} Fortement déconseillé ou limité &nbsp;|&nbsp; ${ICON_OK} Recommandé</div></div>`;
   h+=`<div class="rest-wrap"><table class="rest-tbl"><thead><tr><th style="width:60px">Statut</th><th>Combinaison / Restriction</th><th>Explication</th></tr></thead><tbody>`;
-  const bg={'❌':'var(--err-bg)','⚠️':'var(--warn-bg)','✅':'var(--ok-bg)'};
   d.restrictions.forEach(r=>{
-    h+=`<tr><td class="status-cell" style="background:${bg[r.status]||'transparent'}">${r.status}</td><td style="font-weight:600;font-size:13.5px">${r.combo}</td><td style="color:var(--muted);font-size:13px;line-height:1.6">${r.expl}</td></tr>`;
+    h+=`<tr>${statusCell(r.status)}<td style="font-weight:600;font-size:13.5px">${r.combo}</td><td style="color:var(--muted);font-size:13px;line-height:1.6">${r.expl}</td></tr>`;
   });
   h+=`</tbody></table></div>`;
-  h+=`<div class="notice notice-info"><span class="notice-icon">🇫🇷</span><div>Les restrictions sectorielles françaises (alcool, jeux d'argent, médicaments, politique...) s'appliquent sur toutes les plateformes. Voir <button onclick="nav('legal')" style="color:${c};font-weight:600;border:none;background:none;cursor:pointer;font-family:var(--f-body);font-size:13px">⚖️ Cadre Légal →</button></div></div>`;
+  h+=`<div class="notice notice-info"><span class="notice-icon">${ICON_INFO}</span><div>Les restrictions sectorielles françaises (alcool, jeux d'argent, médicaments, politique...) s'appliquent sur toutes les plateformes. Voir <button onclick="nav('legal')" style="color:${c};font-weight:600;border:none;background:none;cursor:pointer;font-family:var(--f-body);font-size:13px">Cadre légal →</button></div></div>`;
   document.getElementById('sp-restrictions').innerHTML=h;
 }
 
 function renderKPI(p){
   const d=P[p];const kpi=d.kpi;const c=d.color;
   const objs=buildKPIRows(p,kpi);
-  let h=`<div class="kpi-intro"><strong>📊 Benchmarks indicatifs — Marché Français 2025.</strong> Valeurs de référence pour construire des prévisions et évaluer les performances. Les valeurs réelles varient selon secteur, créativité et ciblage.<br><br><strong>Note plateforme :</strong> ${kpi.note}</div>`;
+  let h=`<div class="kpi-intro"><strong>Benchmarks indicatifs — Marché Français 2025.</strong> Valeurs de référence pour construire des prévisions et évaluer les performances. Les valeurs réelles varient selon secteur, créativité et ciblage.<br><br><strong>Note plateforme :</strong> ${kpi.note}</div>`;
   
   h+=`<div class="sec-h2">Indicateurs clés</div><div class="kpi-cards">`;
   if(kpi.cpm)h+=`<div class="kpi-card"><div class="kpi-label">CPM</div><div class="kpi-val" style="color:${c}">${kpi.cpm.toFixed(2)}€</div><div class="kpi-desc">Pour 1 000 impressions</div></div>`;
@@ -545,10 +569,10 @@ function buildKPIRows(p,kpi){
 
 function renderPixel(p){
   const d=P[p];
-  if(!d.pixel){document.getElementById('sp-pixel').innerHTML=`<div class="notice notice-info"><span class="notice-icon">ℹ️</span><div>La configuration de tracking pour cette plateforme n'est pas disponible via un pixel standard. Voir la documentation officielle.</div></div>`;return;}
+  if(!d.pixel){document.getElementById('sp-pixel').innerHTML=`<div class="notice notice-info"><span class="notice-icon">${ICON_INFO}</span><div>La configuration de tracking pour cette plateforme n'est pas disponible via un pixel standard. Voir la documentation officielle.</div></div>`;return;}
   const c=d.color;const pix=d.pixel;
   let h=`<div style="margin-bottom:20px"><div style="font-family:var(--f-display);font-weight:700;font-size:1.2rem;margin-bottom:6px">${pix.title}</div>`;
-  h+=`<div class="notice notice-warn"><span class="notice-icon">⚠️</span><div>Un pixel mal configuré ou non vérifié empêche l'algorithme d'optimiser. C'est la cause n°1 de mauvaises performances en conversion. Toujours tester avant de lancer une campagne performance.</div></div></div>`;
+  h+=`<div class="notice notice-warn"><span class="notice-icon">${ICON_WARN}</span><div>Un pixel mal configuré ou non vérifié empêche l'algorithme d'optimiser. C'est la cause n°1 de mauvaises performances en conversion. Toujours tester avant de lancer une campagne performance.</div></div></div>`;
   h+=`<div class="pixel-steps">`;
   pix.steps.forEach(s=>{
     h+=`<div class="pixel-step">
@@ -579,6 +603,7 @@ function renderGlobal(page){
   else if(page==='traps')renderTraps();
   else if(page==='legal')renderLegal();
   else if(page==='overview')renderOverview();
+  else if(page==='reco')renderReco();
   _rendered.add(page);
 }
 
@@ -586,38 +611,28 @@ function renderGlobal(page){
 // ═══════════════════════════════════════
 // BENCHMARK DATA (from Excel — Benchmark_RS.xlsx)
 // ═══════════════════════════════════════
-const BM = {
-  culturel: {
-    label: 'Secteur Culturel',
-    platforms: [
-      {name:'Facebook', color:'#1877F2', cpm:1.00, cpInt:0.20, cpFoll:1.50, cpc:0.50, cpV15:0.02, cpV30:null, cpV2:null, tvue:'8%'},
-      {name:'Instagram', color:'#C13584', cpm:1.40, cpInt:0.40, cpFoll:2.50, cpc:0.80, cpV15:0.04, cpV30:null, cpV2:null, tvue:'6%'},
-      {name:'YouTube', color:'#FF0000', cpm:3.00, cpInt:null, cpFoll:null, cpc:1.20, cpV15:null, cpV30:0.02, cpV2:null, tvue:'40%'},
-      {name:'LinkedIn', color:'#0A66C2', cpm:4.50, cpInt:null, cpFoll:null, cpc:2.50, cpV15:null, cpV30:null, cpV2:0.03, tvue:'50%'},
-      {name:'TikTok', color:'#010101', cpm:2.50, cpInt:null, cpFoll:1.20, cpc:0.80, cpV15:0.04, cpV30:null, cpV2:null, tvue:'5%'},
-      {name:'Reddit', color:'#FF4500', cpm:5.00, cpInt:null, cpFoll:null, cpc:0.80, cpV15:null, cpV30:null, cpV2:null, tvue:null},
-      {name:'Pinterest', color:'#E60023', cpm:1.50, cpInt:null, cpFoll:null, cpc:null, cpV15:null, cpV30:null, cpV2:0.02, tvue:'60%'},
-      {name:'Snapchat', color:'#FFCA28', color2:'#b8940a', cpm:1.50, cpInt:null, cpFoll:null, cpc:0.60, cpV15:0.02, cpV30:null, cpV2:null, tvue:'5%'},
-    ]
-  },
-  grandpublic: {
-    label: 'Secteur Grand Public',
-    platforms: [
-      {name:'Facebook', color:'#1877F2', cpm:0.80, cpInt:0.20, cpFoll:1.30, cpc:0.60, cpV15:0.02, cpV30:null, cpV2:null, tvue:'6%'},
-      {name:'Instagram', color:'#C13584', cpm:1.20, cpInt:0.35, cpFoll:1.80, cpc:0.90, cpV15:0.04, cpV30:null, cpV2:null, tvue:'4%'},
-      {name:'YouTube', color:'#FF0000', cpm:2.50, cpInt:null, cpFoll:null, cpc:1.00, cpV15:null, cpV30:0.02, cpV2:null, tvue:'35%'},
-      {name:'LinkedIn', color:'#0A66C2', cpm:3.50, cpInt:null, cpFoll:null, cpc:2.00, cpV15:null, cpV30:null, cpV2:0.03, tvue:'60%'},
-      {name:'TikTok', color:'#010101', cpm:2.00, cpInt:null, cpFoll:1.00, cpc:0.80, cpV15:0.04, cpV30:null, cpV2:null, tvue:'6%'},
-      {name:'Reddit', color:'#FF4500', cpm:3.00, cpInt:null, cpFoll:null, cpc:0.80, cpV15:null, cpV30:null, cpV2:null, tvue:null},
-      {name:'Pinterest', color:'#E60023', cpm:1.50, cpInt:null, cpFoll:null, cpc:null, cpV15:null, cpV30:null, cpV2:0.01, tvue:'60%'},
-      {name:'Snapchat', color:'#FFCA28', color2:'#b8940a', cpm:1.50, cpInt:null, cpFoll:null, cpc:0.60, cpV15:0.02, cpV30:null, cpV2:null, tvue:'5%'},
-    ]
-  }
+// BM is loaded from assets/data/benchmarks.json (fetched below); starts as an
+// empty shell so early renders (before the fetch resolves) don't throw.
+let BM = {
+  culturel: { label: 'Secteur Culturel', platforms: [] },
+  grandpublic: { label: 'Secteur Grand Public', platforms: [] }
 };
+fetch('assets/data/benchmarks.json')
+  .then(r => r.json())
+  .then(data => {
+    BM = data;
+    SEARCH_IDX = []; // invalidate so next search rebuilds with benchmark data
+    if(document.getElementById('page-benchmarks') && document.getElementById('page-benchmarks').classList.contains('active')){
+      renderBenchmarks();
+    }
+    renderHome();
+    if(typeof recoRefreshNetworkPills==='function') recoRefreshNetworkPills();
+  })
+  .catch(e => console.warn('Could not load benchmarks.json', e));
 
 function fmtBM(v, suffix='€'){
   if(v===null||v===undefined) return '<span class="bm-na">—</span>';
-  return `<span class="bm-val" style="color:var(--text)">${v.toFixed(v<0.1?3:2)}${suffix}</span>`;
+  return `<span class="bm-val" style="color:var(--ink)">${v.toFixed(v<0.1?3:2)}${suffix}</span>`;
 }
 function fmtBMClass(v, suffix='€'){
   if(v===null||v===undefined) return '<span class="bm-metric-val na">—</span>';
@@ -715,40 +730,83 @@ const PROG_LEVIERS = [
   }
 ];
 
-function renderProg(){
-  let h=`<div class="prog-grid">`;
-  PROG_LEVIERS.forEach(lev=>{
-    h+=`<div class="prog-card">
-      <div class="prog-card-head">
-        <div class="prog-card-emoji">${lev.emoji}</div>
-        <div>
-          <div class="prog-card-name">${lev.name}</div>
-        </div>
-        <span class="prog-card-tag" style="color:${lev.tagColor};background:${lev.tagBg}">${lev.tag}</span>
-      </div>
-      <div class="prog-card-body">
-        <div class="prog-section">
-          <div class="prog-section-label">Définition</div>
-          <div class="prog-section-text">${lev.def}</div>
-        </div>
-        <div class="prog-section">
-          <div class="prog-section-label">Exemples de placements</div>
-          <div class="prog-tags">${lev.placements.map(p=>`<span class="prog-tag">${p}</span>`).join('')}</div>
-        </div>
-        <div class="prog-section">
-          <div class="prog-section-label">Ciblage</div>
-          <div class="prog-tags">${lev.ciblage.map(c=>`<span class="prog-tag">${c}</span>`).join('')}</div>
-        </div>
-        <div class="prog-section">
-          <div class="prog-section-label">Intérêt en campagne</div>
-          <div class="prog-section-text">${lev.interet}</div>
-        </div>
+function slugify(s){return _norm(s).replace(/\s+/g,'-');}
 
-      </div>
-    </div>`;
-  });
-  h+=`</div>`;
-  h+=`<div class="prog-notice">🛠️ Les spécificités techniques des formats sont à demander aux trading desk en amont de la campagne.</div>`;
+function firstSentence(text,maxLen){
+  maxLen=maxLen||150;
+  const m=String(text||'').match(/^[^.!?]*[.!?]/);
+  let s=m?m[0]:String(text||'');
+  if(s.length>maxLen)s=s.slice(0,maxLen-1).trim()+'…';
+  return s;
+}
+
+function _progModalItems(){
+  return PROG_LEVIERS.map((lev,i)=>({
+    hash:'prog-'+slugify(lev.name),num:i+1,groupName:'Programmatique',tag:lev.tag,title:lev.name,
+    defLabel:'Définition',defText:lev.def,placementsLabel:'Placements',placementsList:lev.placements,
+    ciblageList:lev.ciblage,interet:lev.interet,exemples:lev.exemples
+  }));
+}
+function _gadsModalItems(){
+  return GADS_CAMPAGNES.map((camp,i)=>({
+    hash:'gads-'+slugify(camp.name),num:i+1,groupName:'Google Ads',tag:camp.tag,title:camp.name,
+    defLabel:'Objectif',defText:camp.objectif,placementsLabel:'Formats & placements',placementsList:camp.formats,
+    ciblageList:camp.ciblage,interet:null,exemples:null
+  }));
+}
+
+function showProgGadsPage(base){
+  renderGlobal(base);
+  _showPage(base);
+  document.querySelectorAll('.nav-link').forEach(b=>b.classList.remove('active'));
+  const gb=document.getElementById('gb-'+base);if(gb)gb.classList.add('active');
+}
+function openCardModal(base,idx){
+  showProgGadsPage(base);
+  const items=base==='prog'?_progModalItems():_gadsModalItems();
+  history.pushState(null,'','#'+items[idx].hash);
+  openDetailModal(items,idx,base);
+}
+function openModalByHash(h,base){
+  const items=base==='prog'?_progModalItems():_gadsModalItems();
+  const idx=items.findIndex(it=>it.hash===h);
+  if(idx>=0)openDetailModal(items,idx,base);
+}
+
+function renderProgGadsHead(active){
+  const progCount=PROG_LEVIERS.length,gadsCount=GADS_CAMPAGNES.length;
+  const eyebrow=active==='prog'?progCount+' leviers':gadsCount+' types de campagnes';
+  const h1=active==='prog'?'Programmatique':'Google Ads';
+  const introTarget=active==='prog'?'un levier':'une campagne';
+  const introLead=active==='prog'
+    ?'Formats, placements et ciblages des '+progCount+' leviers du marché programmatique français.'
+    :'Objectifs, formats et ciblages des '+gadsCount+' types de campagnes Google Ads.';
+  return `<div class="page-head">
+    <div class="eyebrow"><span class="eyebrow-dot"></span>${eyebrow}</div>
+    <h1>${h1}</h1>
+    <p>${introLead} Cliquez sur ${introTarget} pour ouvrir sa fiche complète.</p>
+  </div>
+  <div class="seg" role="tablist" aria-label="Choisir Programmatique ou Google Ads" style="margin-bottom:24px">
+    <button type="button" role="tab" aria-selected="${active==='prog'}" class="${active==='prog'?'active':''}" onclick="nav('prog')">Programmatique ${progCount}</button>
+    <button type="button" role="tab" aria-selected="${active==='gads'}" class="${active==='gads'?'active':''}" onclick="nav('gads')">Google Ads ${gadsCount}</button>
+  </div>`;
+}
+
+function renderLeverCard(it,idx,base){
+  const num=String(idx+1).padStart(2,'0');
+  return `<button type="button" class="lever-card" onclick="openCardModal('${base}',${idx})">
+    <span class="lever-card-num">${num}</span>
+    <span class="pill lever-card-tag">${it.tag}</span>
+    <span class="lever-card-name">${it.title}</span>
+    <span class="lever-card-summary">${firstSentence(it.defText)}</span>
+    <span class="lever-card-link">Voir le détail →</span>
+  </button>`;
+}
+
+function renderProg(){
+  const items=_progModalItems();
+  let h=renderProgGadsHead('prog');
+  h+=`<div class="lever-grid">${items.map((it,i)=>renderLeverCard(it,i,'prog')).join('')}</div>`;
   document.getElementById('page-prog').innerHTML=h;
 }
 
@@ -809,35 +867,9 @@ const GADS_CAMPAGNES = [
 ];
 
 function renderGads(){
-  let h=`<div class="page-head"><h1>Google Ads</h1><p>Référentiel des types de campagnes Google Ads — objectifs, formats &amp; placements, et options de ciblage.</p></div>`;
-  h+=`<div class="prog-grid">`;
-  GADS_CAMPAGNES.forEach(camp=>{
-    h+=`<div class="prog-card">
-      <div class="prog-card-head">
-        <div class="prog-card-emoji">${camp.emoji}</div>
-        <div>
-          <div class="prog-card-name">${camp.name}</div>
-        </div>
-        <span class="prog-card-tag" style="color:${camp.tagColor};background:${camp.tagBg}">${camp.tag}</span>
-      </div>
-      <div class="prog-card-body">
-        <div class="prog-section">
-          <div class="prog-section-label">Objectif</div>
-          <div class="prog-section-text">${camp.objectif}</div>
-        </div>
-        <div class="prog-section">
-          <div class="prog-section-label">Formats &amp; Placements</div>
-          <div class="prog-tags">${camp.formats.map(f=>`<span class="prog-tag">${f}</span>`).join('')}</div>
-        </div>
-        <div class="prog-section">
-          <div class="prog-section-label">Ciblage</div>
-          <div class="prog-tags">${camp.ciblage.map(c=>`<span class="prog-tag">${c}</span>`).join('')}</div>
-        </div>
-      </div>
-    </div>`;
-  });
-  h+=`</div>`;
-  h+=`<div class="prog-notice">🛠️ Les paramètres de diffusion et d'enchères sont à affiner selon les objectifs, le budget et la maturité du compte Google Ads.</div>`;
+  const items=_gadsModalItems();
+  let h=renderProgGadsHead('gads');
+  h+=`<div class="lever-grid">${items.map((it,i)=>renderLeverCard(it,i,'gads')).join('')}</div>`;
   document.getElementById('page-gads').innerHTML=h;
 }
 
@@ -853,10 +885,10 @@ function renderBenchmarks(){
     {key:'tvue', label:'Taux de Vue'},
   ];
 
-  let h = `<div class="page-head"><h1>Benchmarks KPIs</h1><p>Coûts par indicateur clé par réseau social — données marché France 2025.</p></div>`;
+  let h = `<div class="page-head"><div class="eyebrow"><span class="eyebrow-dot"></span>2 secteurs</div><h1>Benchmarks</h1><p>Coûts par indicateur clé par réseau social — données marché France 2025.</p></div>`;
   h += `<div class="bm-sector-tabs">
-    <button class="bm-sector-tab active" onclick="switchBMSector('culturel')">🎭 Secteur Culturel</button>
-    <button class="bm-sector-tab" onclick="switchBMSector('grandpublic')">🛍️ Grand Public</button>
+    <button class="bm-sector-tab active" onclick="switchBMSector('culturel')">Secteur Culturel</button>
+    <button class="bm-sector-tab" onclick="switchBMSector('grandpublic')">Grand Public</button>
   </div>`;
 
   ['culturel','grandpublic'].forEach(sector => {
@@ -909,7 +941,7 @@ function renderBenchmarks(){
     });
     h += `</div>`;
 
-    h += `<div class="bm-disclaimer">⚠️ Ce sont des moyennes et non des coûts garantis. Les coûts peuvent moduler selon les paramètres de campagne (ciblage, période, budget, capping, etc).</div>`;
+    h += `<div class="bm-disclaimer">${ICON_WARN} Ce sont des moyennes et non des coûts garantis. Les coûts peuvent moduler selon les paramètres de campagne (ciblage, période, budget, capping, etc).</div>`;
     h += `</div>`; // close bm-page
   });
 
@@ -924,28 +956,28 @@ function switchBMSector(sector){
 }
 
 const METRICS_DATA=[
-    {icon:'👁️',name:'Impressions',def:'Nombre total de fois où une publicité a été affichée sur un écran, qu\'elle ait été vue ou non. Une même personne peut générer plusieurs impressions.',formula:'Total des affichages de l\'annonce'},
-    {icon:'👥',name:'Portée (Reach)',def:'Nombre de personnes UNIQUES exposées à la publicité au moins une fois. Toujours inférieur ou égal aux impressions.',formula:'Portée = Impressions ÷ Fréquence'},
-    {icon:'🔄',name:'Fréquence',def:'Nombre moyen de fois où une personne unique a vu la publicité. Une fréquence >7 provoque de la "fatigue publicitaire".',formula:'Fréquence = Impressions ÷ Portée'},
-    {icon:'💬',name:'Interactions (Engagements)',def:'Ensemble des actions utilisateurs : likes, commentaires, partages, enregistrements, clics sur l\'image.',formula:'Σ likes + commentaires + partages + enregistrements'},
-    {icon:'📈',name:'Taux d\'interaction',def:'Pourcentage des impressions ayant généré une interaction. Indicateur de la pertinence du contenu.',formula:'(Interactions ÷ Impressions) × 100'},
-    {icon:'⏱️',name:'Vues achetées 6s (LinkedIn)',def:'Sur LinkedIn, une vue vidéo est comptabilisée uniquement si l\'utilisateur regarde au moins 6 secondes.',formula:'Vues 6s = nb de visionnages ≥ 6 secondes'},
-    {icon:'⏱️',name:'Vues achetées 15s',def:'Sur Meta, TikTok et Snapchat, une vue achetée = visionnage d\'au moins 15 secondes (ou complet si <15s).',formula:'Vues 15s = nb de visionnages ≥ 15 secondes'},
-    {icon:'⏱️',name:'Vues achetées 30s (YouTube)',def:'Sur YouTube, une vue est comptabilisée après 30 secondes (ou visionnage complet si <30s). En dessous : impression sans vue.',formula:'Vues 30s = nb de visionnages ≥ 30 secondes'},
-    {icon:'📊',name:'Taux de vue (VTR)',def:'Pourcentage des impressions vidéo ayant généré une vue achetée (à 6, 15 ou 30s selon plateforme).',formula:'VTR = (Vues achetées ÷ Impressions) × 100'},
-    {icon:'✅',name:'Taux de complétion',def:'Pourcentage des personnes ayant regardé la vidéo jusqu\'à 100% (ou 97%). Indicateur fort de l\'intérêt.',formula:'(Vues 100% ÷ Impressions vidéo) × 100'},
-    {icon:'🖱️',name:'Clics',def:'Nombre de fois où un utilisateur a cliqué sur l\'annonce (CTA, image, lien). Sur Meta, les clics peuvent inclure clics sur profil et interactions.',formula:'Nombre de clics sur l\'annonce'},
-    {icon:'🎯',name:'CTR (Click-Through Rate)',def:'Pourcentage des impressions ayant généré un clic. Un CTR élevé = message et visuel attractifs et pertinents.',formula:'CTR = (Clics ÷ Impressions) × 100'},
-    {icon:'🌐',name:'Vues de page de destination',def:'Nombre de fois où la landing page a été chargée après un clic. Peut être inférieur aux clics (fermetures avant chargement).',formula:'LPV ≈ Clics × Taux de chargement (85-95%)'},
-    {icon:'💰',name:'CPM',def:'Coût pour 1 000 impressions. Mode d\'achat standard pour les campagnes notoriété.',formula:'CPM = (Budget ÷ Impressions) × 1 000'},
-    {icon:'💰',name:'CPC',def:'Coût moyen par clic. Calculé en divisant le budget dépensé par le nombre de clics.',formula:'CPC = Budget ÷ Clics'},
-    {icon:'💰',name:'CPA',def:'Coût par action (achat, lead, inscription). Métrique clé des campagnes conversion.',formula:'CPA = Budget ÷ Nb de conversions'},
+    {name:'Impressions',def:'Nombre total de fois où une publicité a été affichée sur un écran, qu\'elle ait été vue ou non. Une même personne peut générer plusieurs impressions.',formula:'Total des affichages de l\'annonce'},
+    {name:'Portée (Reach)',def:'Nombre de personnes UNIQUES exposées à la publicité au moins une fois. Toujours inférieur ou égal aux impressions.',formula:'Portée = Impressions ÷ Fréquence'},
+    {name:'Fréquence',def:'Nombre moyen de fois où une personne unique a vu la publicité. Une fréquence >7 provoque de la "fatigue publicitaire".',formula:'Fréquence = Impressions ÷ Portée'},
+    {name:'Interactions (Engagements)',def:'Ensemble des actions utilisateurs : likes, commentaires, partages, enregistrements, clics sur l\'image.',formula:'Σ likes + commentaires + partages + enregistrements'},
+    {name:'Taux d\'interaction',def:'Pourcentage des impressions ayant généré une interaction. Indicateur de la pertinence du contenu.',formula:'(Interactions ÷ Impressions) × 100'},
+    {name:'Vues achetées 6s (LinkedIn)',def:'Sur LinkedIn, une vue vidéo est comptabilisée uniquement si l\'utilisateur regarde au moins 6 secondes.',formula:'Vues 6s = nb de visionnages ≥ 6 secondes'},
+    {name:'Vues achetées 15s',def:'Sur Meta, TikTok et Snapchat, une vue achetée = visionnage d\'au moins 15 secondes (ou complet si <15s).',formula:'Vues 15s = nb de visionnages ≥ 15 secondes'},
+    {name:'Vues achetées 30s (YouTube)',def:'Sur YouTube, une vue est comptabilisée après 30 secondes (ou visionnage complet si <30s). En dessous : impression sans vue.',formula:'Vues 30s = nb de visionnages ≥ 30 secondes'},
+    {name:'Taux de vue (VTR)',def:'Pourcentage des impressions vidéo ayant généré une vue achetée (à 6, 15 ou 30s selon plateforme).',formula:'VTR = (Vues achetées ÷ Impressions) × 100'},
+    {name:'Taux de complétion',def:'Pourcentage des personnes ayant regardé la vidéo jusqu\'à 100% (ou 97%). Indicateur fort de l\'intérêt.',formula:'(Vues 100% ÷ Impressions vidéo) × 100'},
+    {name:'Clics',def:'Nombre de fois où un utilisateur a cliqué sur l\'annonce (CTA, image, lien). Sur Meta, les clics peuvent inclure clics sur profil et interactions.',formula:'Nombre de clics sur l\'annonce'},
+    {name:'CTR (Click-Through Rate)',def:'Pourcentage des impressions ayant généré un clic. Un CTR élevé = message et visuel attractifs et pertinents.',formula:'CTR = (Clics ÷ Impressions) × 100'},
+    {name:'Vues de page de destination',def:'Nombre de fois où la landing page a été chargée après un clic. Peut être inférieur aux clics (fermetures avant chargement).',formula:'LPV ≈ Clics × Taux de chargement (85-95%)'},
+    {name:'CPM',def:'Coût pour 1 000 impressions. Mode d\'achat standard pour les campagnes notoriété.',formula:'CPM = (Budget ÷ Impressions) × 1 000'},
+    {name:'CPC',def:'Coût moyen par clic. Calculé en divisant le budget dépensé par le nombre de clics.',formula:'CPC = Budget ÷ Clics'},
+    {name:'CPA',def:'Coût par action (achat, lead, inscription). Métrique clé des campagnes conversion.',formula:'CPA = Budget ÷ Nb de conversions'},
   ];
 function renderMetrics(){
   const metrics=METRICS_DATA
-  let h=`<div class="page-head"><h1>📏 Définitions des métriques</h1><p>Référentiel des indicateurs clés utilisés en social ads — applicable à toutes les plateformes.</p></div>`;
+  let h=`<div class="page-head"><div class="eyebrow"><span class="eyebrow-dot"></span>${metrics.length} indicateurs</div><h1>Définitions des métriques</h1><p>Référentiel des indicateurs clés utilisés en social ads — applicable à toutes les plateformes.</p></div>`;
   h+=`<div class="metrics-grid">`;
-  metrics.forEach(m=>{h+=`<div class="m-card"><div class="m-icon">${m.icon}</div><div class="m-name">${m.name}</div><div class="m-def">${m.def}</div><div class="m-formula">${m.formula}</div></div>`;});
+  metrics.forEach((m,i)=>{h+=`<div class="m-card"><div class="m-icon">${String(i+1).padStart(2,'0')}</div><div class="m-name">${m.name}</div><div class="m-def">${m.def}</div><div class="m-formula">${m.formula}</div></div>`;});
   h+=`</div>`;
   document.getElementById('page-metrics').innerHTML=h;
 }
@@ -964,7 +996,7 @@ const TRAPS_DATA=[
   ];
 function renderTraps(){
   const traps=TRAPS_DATA
-  let h=`<div class="page-head"><h1>⚠️ Pièges & erreurs fréquentes</h1><p>Les 10 erreurs les plus coûteuses en social ads — et comment les éviter.</p></div>`;
+  let h=`<div class="page-head"><div class="eyebrow"><span class="eyebrow-dot"></span>${traps.length} erreurs</div><h1>Pièges &amp; erreurs fréquentes</h1><p>Les 10 erreurs les plus coûteuses en social ads — et comment les éviter.</p></div>`;
   h+=`<div class="trap-list">`;
   traps.forEach((t,i)=>{
     h+=`<div class="trap-card">
@@ -975,8 +1007,8 @@ function renderTraps(){
       </button>
       <div class="trap-body" id="tb-${i}" role="region">
         <div class="trap-row"><strong>Pourquoi on y tombe :</strong> ${t.why}</div>
-        <div class="trap-row"><strong>⚡ Impact :</strong> ${t.impact}</div>
-        <div class="trap-sol"><strong>✅ Comment l'éviter :</strong> ${t.sol}</div>
+        <div class="trap-row"><strong>Impact :</strong> ${t.impact}</div>
+        <div class="trap-sol"><strong>Comment l'éviter :</strong> ${t.sol}</div>
       </div>
     </div>`;
   });
@@ -1011,7 +1043,7 @@ const LEGAL_DATA=[
   ];
 function renderLegal(){
   const secs=LEGAL_DATA
-  let h=`<div class="page-head"><h1>⚖️ Cadre légal français</h1><p>Les lois et règlements qui impactent directement votre publicité sur les réseaux sociaux en France.</p></div>`;
+  let h=`<div class="page-head"><div class="eyebrow"><span class="eyebrow-dot"></span>${secs.length} sections</div><h1>Cadre légal français</h1><p>Les lois et règlements qui impactent directement votre publicité sur les réseaux sociaux en France.</p></div>`;
   h+=`<div class="legal-toc"><div class="legal-toc-lbl">Sommaire</div><div class="legal-toc-links">`;
   secs.forEach(s=>h+=`<button class="legal-link" type="button" onclick="document.getElementById('ls-${s.n}').scrollIntoView({behavior:'smooth'})">${s.n}. ${s.title}</button>`);
   h+=`</div></div>`;
@@ -1019,7 +1051,7 @@ function renderLegal(){
     h+=`<div class="legal-sec" id="ls-${s.n}"><div class="legal-sec-head"><div class="legal-num">${s.n}</div><div><div class="legal-title">${s.title}</div><div class="legal-law">${s.law}</div></div></div><ul class="legal-pts">`;
     s.pts.forEach(p=>h+=`<li>${p}</li>`);
     h+=`</ul>`;
-    if(s.warn)h+=`<div class="legal-warn">⚠️ ${s.warn}</div>`;
+    if(s.warn)h+=`<div class="legal-warn">${ICON_WARN} ${s.warn}</div>`;
     h+=`</div>`;
   });
   document.getElementById('page-legal').innerHTML=h;
@@ -1039,6 +1071,7 @@ fetch('assets/data/overviews.json')
     if(document.getElementById('page-overview') && document.getElementById('page-overview').classList.contains('active')){
       renderOverview();
     }
+    renderHome();
   })
   .catch(e => console.warn('Could not load overviews.json', e));
 
@@ -1052,9 +1085,8 @@ function saveOverviews(){
   overviews = [...PRESET_OVERVIEWS, ...userOverviews];
 }
 
-function renderOverview(){
-  overviews = [...PRESET_OVERVIEWS, ...userOverviews];
-  const sorted=[...overviews].sort((a,b)=>{
+function getSortedOverviews(){
+  return [...overviews].sort((a,b)=>{
     const na=(a.name.match(/#(\d+)/)||[])[1];
     const nb=(b.name.match(/#(\d+)/)||[])[1];
     if(na&&nb) return Number(nb)-Number(na);
@@ -1062,23 +1094,39 @@ function renderOverview(){
     if(nb) return 1;
     return overviews.indexOf(a)-overviews.indexOf(b);
   });
+}
+
+function renderOverview(){
+  overviews = [...PRESET_OVERVIEWS, ...userOverviews];
+  const sorted=getSortedOverviews();
   let listHtml=`<div class="overview-list">`;
   sorted.forEach((ov)=>{
     const realIdx=overviews.indexOf(ov);
+    const isUserUpload=realIdx>=PRESET_OVERVIEWS.length;
     listHtml+=`<div class="ov-card" data-ov-idx="${realIdx}" role="button" tabindex="0" style="cursor:pointer" onclick="viewOverview(${realIdx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();viewOverview(${realIdx})}">
       <div style="flex:1">
         <div class="ov-card-name">${ov.name}</div>
-        <div class="ov-card-date">📅 ${ov.date}</div>
+        <div class="ov-card-date">${ov.date}</div>
       </div>
-      <button class="ov-btn ov-btn-view" onclick="event.stopPropagation();viewOverview(${realIdx})">Voir →</button>
+      <div class="ov-card-actions">
+        <button class="ov-btn ov-btn-view" onclick="event.stopPropagation();viewOverview(${realIdx})">Voir →</button>
+        ${isUserUpload?`<button class="ov-btn ov-btn-del" onclick="event.stopPropagation();deleteOverview(${realIdx})">Supprimer</button>`:''}
+      </div>
     </div>`;
   });
   listHtml+=`</div>`;
-  const h=`<div class="ov-layout">
+  const h=`<div class="page-head"><div class="eyebrow"><span class="eyebrow-dot"></span>Veille OPS &amp; Digitale</div><h1>Øverview</h1><p>Toutes les éditions de la veille stratégique bimensuelle — formats, PDF et archives.</p></div>
+  <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="handleDrop(event)">
+    <div class="upload-icon">${ICON_DOC}</div>
+    <div class="upload-title">Glissez un PDF ici ou cliquez pour parcourir</div>
+    <div class="upload-sub">Ajoutez votre propre Øverview à la liste ci-dessous (stocké localement dans ce navigateur).</div>
+    <input type="file" id="fileInput" accept="application/pdf" onchange="handleFile(event)">
+  </div>
+  <div class="ov-layout">
     <div class="ov-panel-list">${listHtml}</div>
     <div class="ov-panel-preview" id="pdfViewerWrap">
       <div class="ov-empty-state" id="pdfEmptyState">
-        <div class="ov-empty-icon">📄</div>
+        <div class="ov-empty-icon">${ICON_DOC}</div>
         <div class="ov-empty-title">Sélectionner un Øverview</div>
         <div class="ov-empty-desc">Cliquez sur un Øverview dans la liste pour afficher le PDF ici.</div>
       </div>
@@ -1137,6 +1185,18 @@ function viewOverview(i){
   document.querySelectorAll('.ov-card').forEach(c=>c.classList.remove('ov-active'));
   const card=document.querySelector(`.ov-card[data-ov-idx="${i}"]`);
   if(card)card.classList.add('ov-active');
+  if(window.innerWidth<900){
+    const wrap=document.getElementById('pdfViewerWrap');
+    if(wrap)wrap.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+}
+function openOverviewFromHome(i){
+  renderGlobal('overview');
+  _showPage('overview');
+  document.querySelectorAll('.nav-link').forEach(b=>b.classList.remove('active'));
+  const gb=document.getElementById('gb-overview');if(gb)gb.classList.add('active');
+  history.pushState(null,'','#overview');
+  viewOverview(i);
 }
 function closeOvViewer(){
   document.getElementById('pdfViewerContent').style.display='none';
@@ -1158,10 +1218,155 @@ function deleteOverview(i){
 }
 
 // ═══════════════════════════════════════
+// HOME
+// ═══════════════════════════════════════
+function fmtEuroFR(v){
+  return v.toFixed(v<0.1?3:2).replace('.',',')+' €';
+}
+
+function heroQuickSearch(q){
+  const inp=document.getElementById('hero-search-input');
+  if(inp)inp.value=q;
+  doSearch(q);
+}
+
+function homeAnalyzeBrief(){
+  const ta=document.getElementById('home-reco-brief');
+  const text=ta?ta.value.trim():'';
+  try{localStorage.setItem('sah_reco_prefill',text);}catch(e){}
+  nav('reco');
+}
+
+function renderHome(){
+  const container=document.getElementById('page-home');
+  if(!container)return;
+  const platCount=Object.keys(P).length;
+  const progCount=PROG_LEVIERS.length;
+  const gadsCount=GADS_CAMPAGNES.length;
+  const sortedOv=getSortedOverviews();
+  const latestOv=sortedOv[0];
+  const latestNum=latestOv?(latestOv.name.match(/#(\d+)/)||[])[1]:null;
+  const prevOv=sortedOv.slice(1,4);
+
+  let h=`
+  <section class="home-hero">
+    <div class="home-hero-inner">
+      <div class="eyebrow eyebrow-on-dark"><span class="eyebrow-dot"></span>Référentiel media buying · marché français</div>
+      <h1 class="home-h1">Specs, coûts et leviers du digital, au même endroit.</h1>
+      <p class="home-sub">Formats, restrictions, KPIs de référence et veille stratégique pour piloter vos campagnes social, programmatique et Google Ads.</p>
+      <div class="home-search">
+        <label class="sr-only" for="hero-search-input">Rechercher dans le hub</label>
+        <div class="home-search-field">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="hero-search-input" type="text" placeholder="Ex. format Reels, CPM LinkedIn, Loi Évin…" oninput="doSearch(this.value)" autocomplete="off">
+        </div>
+        <button type="button" class="home-search-btn" onclick="doSearch(document.getElementById('hero-search-input').value)">Rechercher</button>
+      </div>
+      <div class="home-quick-pills">
+        <button type="button" onclick="heroQuickSearch('Formats TikTok')">Formats TikTok</button>
+        <button type="button" onclick="heroQuickSearch('CPM Meta')">CPM Meta</button>
+        <button type="button" onclick="heroQuickSearch('BVOD')">BVOD</button>
+        <button type="button" onclick="heroQuickSearch('Performance Max')">Performance Max</button>
+        <button type="button" onclick="heroQuickSearch('Loi Évin')">Loi Évin</button>
+      </div>
+      <div class="home-stats">
+        <div class="home-stat"><span class="home-stat-num">${platCount}</span><span class="home-stat-label">plateformes social ads</span></div>
+        <div class="home-stat"><span class="home-stat-num">${progCount}</span><span class="home-stat-label">leviers programmatiques</span></div>
+        <div class="home-stat"><span class="home-stat-num">${gadsCount}</span><span class="home-stat-label">types de campagnes Google Ads</span></div>
+        <div class="home-stat"><span class="home-stat-num">${latestNum?'#'+latestNum:'—'}</span><span class="home-stat-label">dernier Øverview</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reco-promo">
+    <div class="reco-promo-left">
+      <span class="pill reco-promo-pill">Nouveau · Recø.ai</span>
+      <h2>Collez un brief social ads, obtenez une recommandation média.</h2>
+      <p>L'IA analyse votre brief et le croise avec les benchmarks du hub pour proposer un plan prêt à discuter.</p>
+      <ol class="reco-steps">
+        <li><span class="reco-step-num">1</span>Réseaux à activer et objectif d'achat</li>
+        <li><span class="reco-step-num">2</span>Formats à pousser et durée de diffusion</li>
+        <li><span class="reco-step-num">3</span>Répartition budgétaire, coûts et volumes estimés</li>
+      </ol>
+    </div>
+    <div class="reco-promo-right">
+      <label for="home-reco-brief">Votre brief</label>
+      <textarea id="home-reco-brief" placeholder="Collez votre brief ici…"></textarea>
+      <button type="button" class="btn-accent" onclick="homeAnalyzeBrief()">Analyser le brief</button>
+    </div>
+  </section>
+
+  <div class="sec-title">Explorer le hub</div>
+  <div class="bento">
+    <div class="bento-tile bento-dark bento-span4" role="button" tabindex="0" onclick="nav('social')" aria-label="Social Ads — Formats, restrictions, KPIs et pixel par plateforme">
+      <div class="eyebrow eyebrow-on-dark">${platCount} plateformes</div>
+      <div class="bento-title">Social Ads</div>
+      <div class="bento-desc">Formats &amp; specs, restrictions de diffusion, KPIs de référence et configuration du tracking — pour chaque réseau social.</div>
+      <div class="bento-pills">${Object.values(P).map(p=>`<span class="pill">${p.name}</span>`).join('')}</div>
+    </div>`;
+
+  const sectorBars=[...BM.culturel.platforms].sort((a,b)=>b.cpm-a.cpm);
+  const maxCpm=sectorBars.length?sectorBars[0].cpm:1;
+  h+=`
+    <div class="bento-tile bento-span2">
+      <div class="eyebrow">Benchmarks</div>
+      <div class="bento-title" style="font-size:1rem">CPM — Secteur Culturel</div>
+      <div class="bm-bars">
+        ${sectorBars.map(p=>`<div class="bm-bar-row"><span class="bm-bar-label">${p.name}</span><div class="bm-bar-track"><div class="bm-bar-fill" style="width:${(p.cpm/maxCpm*100).toFixed(0)}%;background:${p.color}"></div></div><span class="bm-bar-val">${fmtEuroFR(p.cpm)}</span></div>`).join('')}
+      </div>
+      <button type="button" class="bento-link" onclick="nav('benchmarks')">Comparer culturel et grand public →</button>
+    </div>
+
+    <div class="bento-tile bento-span3" role="button" tabindex="0" onclick="nav('prog')" aria-label="Programmatique — Formats et leviers digitaux">
+      <div class="eyebrow">${progCount} leviers</div>
+      <div class="bento-title">Programmatique</div>
+      <div class="bento-desc">Vidéo Online, BVOD, AVOD, SVOD, Display, Audio et DOOH — définitions, placements, ciblages et acteurs clés du marché français.</div>
+      <div class="bento-pills">${PROG_LEVIERS.map(l=>`<span class="pill">${l.name}</span>`).join('')}</div>
+    </div>
+
+    <div class="bento-tile bento-span3" role="button" tabindex="0" onclick="nav('gads')" aria-label="Google Ads — Types de campagnes, formats et ciblages">
+      <div class="eyebrow">${gadsCount} types de campagnes</div>
+      <div class="bento-title">Google Ads</div>
+      <div class="bento-desc">SEA, Application, Performance Max, Shopping et Demand Gen — objectifs, formats &amp; placements et options de ciblage par type de campagne.</div>
+      <div class="bento-pills">${GADS_CAMPAGNES.map(c=>`<span class="pill">${c.name}</span>`).join('')}</div>
+    </div>
+
+    <div class="bento-tile bento-span4">
+      <div class="eyebrow">Øverview</div>
+      <div class="bento-title" style="font-size:1rem;margin-bottom:4px">Veille OPS &amp; Digitale</div>
+      ${latestOv?`
+      <div class="home-ov-latest">
+        <div class="home-ov-num">#${latestNum||'—'}</div>
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:13.5px">${latestOv.name}</div>
+          <div class="home-ov-date">${latestOv.date||''}</div>
+        </div>
+        <button type="button" class="bento-link" style="padding-top:0" onclick="openOverviewFromHome(${overviews.indexOf(latestOv)})">Lire le PDF →</button>
+      </div>`:'<div class="bento-desc">Aucune édition disponible pour le moment.</div>'}
+      ${prevOv.length?`<ul class="home-ov-prev">${prevOv.map(ov=>`<li><button type="button" onclick="openOverviewFromHome(${overviews.indexOf(ov)})">${ov.name}</button></li>`).join('')}</ul>`:''}
+      <button type="button" class="bento-link" onclick="nav('overview')">Toutes les éditions →</button>
+    </div>
+
+    <div class="bento-tile bento-span2">
+      <div class="eyebrow">Ressources</div>
+      <div class="bento-title" style="font-size:1rem">Définitions, À éviter, Légal</div>
+      <ul class="bento-resource-list">
+        <li><button type="button" onclick="nav('metrics')"><strong>Définitions</strong><span>Impressions, portée, vues, CTR, CPA…</span></button></li>
+        <li><button type="button" onclick="nav('traps')"><strong>À éviter</strong><span>Les 10 erreurs les plus coûteuses.</span></button></li>
+        <li><button type="button" onclick="nav('legal')"><strong>Légal</strong><span>Loi Sapin, Évin, RGPD, influenceurs…</span></button></li>
+      </ul>
+    </div>
+  </div>`;
+
+  container.innerHTML=h;
+}
+
+// ═══════════════════════════════════════
 // INIT
 // ═══════════════════════════════════════
 document.getElementById('yr').textContent=new Date().getFullYear();
 document.getElementById('mainNav').setAttribute('aria-label','Navigation principale');
+renderHome();
 // Apply the current hash on load (lazy rendering — each page is rendered on first visit)
 applyRoute(window.location.hash||'#home');
 // ─── MOTEUR DE RECHERCHE INTERNE ───
@@ -1171,6 +1376,11 @@ function buildSearchIdx(){
   SEARCH_IDX=[];
   const TABS=['formats','restrictions','kpi','pixel'];
   const TAB_LABELS={'formats':'Formats','restrictions':'Restrictions','kpi':'KPIs','pixel':'Pixel/Tag'};
+
+  // ── Recø.ai ──
+  SEARCH_IDX.push({label:'Recø.ai', sub:'Brief → recommandation média',
+    keywords:['reco','reco ai','recoai','ia','brief','recommandation','media planning'],
+    action:()=>nav('reco')});
 
   // ── Social Ads: platforms + individual format names ──
   Object.entries(P).forEach(([id,plat])=>{
@@ -1240,7 +1450,7 @@ function buildSearchIdx(){
         _norm((camp.formats||[]).join(' ')),_norm((camp.ciblage||[]).join(' ')),
         'google','ads','google ads','sea','search','shopping','pmax','performance max','demand gen','application'];
       SEARCH_IDX.push({label:camp.name||('Campagne '+(i+1)), sub:'Google Ads · '+(camp.tag||''),
-        keywords:kws, action:()=>nav('gads')});
+        keywords:kws, action:()=>openCardModal('gads',i)});
     });
   }
 
@@ -1251,7 +1461,7 @@ function buildSearchIdx(){
         _norm((lev.placements||[]).join(' ')),_norm((lev.ciblage||[]).join(' ')),
         _norm(lev.interet||''),'programmatique','prog','levier','display','video'];
       SEARCH_IDX.push({label:lev.name||('Levier '+(i+1)), sub:'Programmatique · '+(lev.tag||''),
-        keywords:kws, action:()=>nav('prog')});
+        keywords:kws, action:()=>openCardModal('prog',i)});
     });
   }
 
@@ -1339,16 +1549,42 @@ function toggleSearch(){
   if(open){
     closeMobile();
     if(SEARCH_IDX.length===0) buildSearchIdx();
+    if(inp)inp.tabIndex=0;
     setTimeout(()=>inp&&inp.focus(),60);
     document.addEventListener('keydown',_srHandleKey);
   } else {
     document.removeEventListener('keydown',_srHandleKey);
     if(dropdown) dropdown.classList.remove('open');
-    if(inp){inp.value='';const res=document.getElementById('search-results');if(res) res.innerHTML='';}
+    if(inp){inp.value='';inp.tabIndex=-1;const res=document.getElementById('search-results');if(res) res.innerHTML='';}
     _srActiveIdx=-1;
   }
 }
-function _sgo(i){if(SEARCH_IDX[i]){SEARCH_IDX[i].action();toggleSearch();}}
+function _sgo(i){
+  if(SEARCH_IDX[i]){
+    SEARCH_IDX[i].action();
+    const expand=document.getElementById('search-expand');
+    if(expand && expand.classList.contains('open')) toggleSearch();
+    else closeSearchDropdown();
+  }
+}
+
+function closeSearchDropdown(){
+  const dropdown=document.getElementById('search-dropdown');
+  const res=document.getElementById('search-results');
+  if(dropdown) dropdown.classList.remove('open');
+  if(res) res.innerHTML='';
+  _srActiveIdx=-1;
+}
+
+// ── Click outside the search UI closes it ──
+document.addEventListener('click', e => {
+  if(e.target.closest('#search-expand') || e.target.closest('#search-btn') ||
+     e.target.closest('#search-dropdown') || e.target.closest('.home-search') ||
+     e.target.closest('.home-quick-pills')) return;
+  const expand=document.getElementById('search-expand');
+  if(expand && expand.classList.contains('open')){ toggleSearch(); return; }
+  closeSearchDropdown();
+});
 
 
 
@@ -1357,5 +1593,15 @@ document.addEventListener('keydown', function(e){
   if((e.key==='Enter'||e.key===' ')&&e.target.getAttribute('role')==='button'&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='A'){
     e.preventDefault();
     e.target.click();
+  }
+});
+
+// ── Cmd/Ctrl+K: open search from anywhere ──
+document.addEventListener('keydown', function(e){
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){
+    e.preventDefault();
+    const expand=document.getElementById('search-expand');
+    if(expand&&!expand.classList.contains('open'))toggleSearch();
+    else{const inp=document.getElementById('search-input');if(inp)inp.focus();}
   }
 });
