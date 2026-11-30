@@ -610,34 +610,23 @@ function renderGlobal(page){
 // ═══════════════════════════════════════
 // BENCHMARK DATA (from Excel — Benchmark_RS.xlsx)
 // ═══════════════════════════════════════
-const BM = {
-  culturel: {
-    label: 'Secteur Culturel',
-    platforms: [
-      {name:'Facebook', color:'#1877F2', cpm:1.00, cpInt:0.20, cpFoll:1.50, cpc:0.50, cpV15:0.02, cpV30:null, cpV2:null, tvue:'8%'},
-      {name:'Instagram', color:'#C13584', cpm:1.40, cpInt:0.40, cpFoll:2.50, cpc:0.80, cpV15:0.04, cpV30:null, cpV2:null, tvue:'6%'},
-      {name:'YouTube', color:'#FF0000', cpm:3.00, cpInt:null, cpFoll:null, cpc:1.20, cpV15:null, cpV30:0.02, cpV2:null, tvue:'40%'},
-      {name:'LinkedIn', color:'#0A66C2', cpm:4.50, cpInt:null, cpFoll:null, cpc:2.50, cpV15:null, cpV30:null, cpV2:0.03, tvue:'50%'},
-      {name:'TikTok', color:'#010101', cpm:2.50, cpInt:null, cpFoll:1.20, cpc:0.80, cpV15:0.04, cpV30:null, cpV2:null, tvue:'5%'},
-      {name:'Reddit', color:'#FF4500', cpm:5.00, cpInt:null, cpFoll:null, cpc:0.80, cpV15:null, cpV30:null, cpV2:null, tvue:null},
-      {name:'Pinterest', color:'#E60023', cpm:1.50, cpInt:null, cpFoll:null, cpc:null, cpV15:null, cpV30:null, cpV2:0.02, tvue:'60%'},
-      {name:'Snapchat', color:'#FFCA28', color2:'#b8940a', cpm:1.50, cpInt:null, cpFoll:null, cpc:0.60, cpV15:0.02, cpV30:null, cpV2:null, tvue:'5%'},
-    ]
-  },
-  grandpublic: {
-    label: 'Secteur Grand Public',
-    platforms: [
-      {name:'Facebook', color:'#1877F2', cpm:0.80, cpInt:0.20, cpFoll:1.30, cpc:0.60, cpV15:0.02, cpV30:null, cpV2:null, tvue:'6%'},
-      {name:'Instagram', color:'#C13584', cpm:1.20, cpInt:0.35, cpFoll:1.80, cpc:0.90, cpV15:0.04, cpV30:null, cpV2:null, tvue:'4%'},
-      {name:'YouTube', color:'#FF0000', cpm:2.50, cpInt:null, cpFoll:null, cpc:1.00, cpV15:null, cpV30:0.02, cpV2:null, tvue:'35%'},
-      {name:'LinkedIn', color:'#0A66C2', cpm:3.50, cpInt:null, cpFoll:null, cpc:2.00, cpV15:null, cpV30:null, cpV2:0.03, tvue:'60%'},
-      {name:'TikTok', color:'#010101', cpm:2.00, cpInt:null, cpFoll:1.00, cpc:0.80, cpV15:0.04, cpV30:null, cpV2:null, tvue:'6%'},
-      {name:'Reddit', color:'#FF4500', cpm:3.00, cpInt:null, cpFoll:null, cpc:0.80, cpV15:null, cpV30:null, cpV2:null, tvue:null},
-      {name:'Pinterest', color:'#E60023', cpm:1.50, cpInt:null, cpFoll:null, cpc:null, cpV15:null, cpV30:null, cpV2:0.01, tvue:'60%'},
-      {name:'Snapchat', color:'#FFCA28', color2:'#b8940a', cpm:1.50, cpInt:null, cpFoll:null, cpc:0.60, cpV15:0.02, cpV30:null, cpV2:null, tvue:'5%'},
-    ]
-  }
+// BM is loaded from assets/data/benchmarks.json (fetched below); starts as an
+// empty shell so early renders (before the fetch resolves) don't throw.
+let BM = {
+  culturel: { label: 'Secteur Culturel', platforms: [] },
+  grandpublic: { label: 'Secteur Grand Public', platforms: [] }
 };
+fetch('assets/data/benchmarks.json')
+  .then(r => r.json())
+  .then(data => {
+    BM = data;
+    SEARCH_IDX = []; // invalidate so next search rebuilds with benchmark data
+    if(document.getElementById('page-benchmarks') && document.getElementById('page-benchmarks').classList.contains('active')){
+      renderBenchmarks();
+    }
+    renderHome();
+  })
+  .catch(e => console.warn('Could not load benchmarks.json', e));
 
 function fmtBM(v, suffix='€'){
   if(v===null||v===undefined) return '<span class="bm-na">—</span>';
@@ -1315,7 +1304,7 @@ function renderHome(){
     </div>`;
 
   const sectorBars=[...BM.culturel.platforms].sort((a,b)=>b.cpm-a.cpm);
-  const maxCpm=sectorBars[0].cpm;
+  const maxCpm=sectorBars.length?sectorBars[0].cpm:1;
   h+=`
     <div class="bento-tile bento-span2">
       <div class="eyebrow">Benchmarks</div>
